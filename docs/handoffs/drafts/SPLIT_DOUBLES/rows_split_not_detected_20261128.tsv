@@ -1,0 +1,807 @@
+verse	word	cell	position	before	after	read
+Gen 19:12	1	keeps	16	1536	1536	one Greek word, one source tag: if [2anyG1536; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @16 'any' (hand)
+Gen 19:12	1	words.strongs	15	1536		'if'
+Gen 19:12	1	words.strongs_base	15	G1536		'if'
+Gen 19:32	2	keeps	3	4222	4222	one Greek word, one source tag: we should give [3to drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @3 'to drink' (hand)
+Gen 19:32	2	words.strongs	2	4222		'we should give'
+Gen 19:32	2	words.strongs_base	2	G4222		'we should give'
+Gen 19:32	2	abp_surface.form	2	ποτίσωμεν		'we should give' loses its form
+Gen 19:33	3	keeps	1	4222	4222	one Greek word, one source tag: And they gave [3to drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @1 'to drink' (hand)
+Gen 19:33	3	words.strongs	0	4222		'And they gave'
+Gen 19:33	3	words.strongs_base	0	G4222		'And they gave'
+Gen 19:33	3	abp_surface.form	0	επότισαν		'And they gave' loses its form
+Gen 19:34	4	keeps	20	4222	4222	one Greek word, one source tag: We should give [3to drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @20 'to drink' (hand)
+Gen 19:34	4	words.strongs	19	4222		'We should give'
+Gen 19:34	4	words.strongs_base	19	G4222		'We should give'
+Gen 19:34	4	abp_surface.form	19	ποτίσωμεν		'We should give' loses its form
+Gen 22:9	5	keeps	21	4846.1	4846.1	one Greek word, one source tag: binding [3hand and footG4846.1; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @21 'hand and foot' (hand)
+Gen 22:9	5	words.strongs	20	4846.1		'binding'
+Gen 22:9	5	words.strongs_base	20	G4846		'binding'
+Gen 22:9	5	abp_surface.form	20	συμποδίσας		'binding' loses its form
+Gen 37:23	6	keeps	9	1562	1562	one Greek word, one source tag: they took [4offG1562; rule 2 (prefixed verb: the root verb's piece); keeps the number: @9 'they took' (hand)
+Gen 37:23	6	words.strongs	10	1562		'off'
+Gen 37:23	6	words.strongs_base	10	G1562		'off'
+Gen 37:23	6	abp_surface.form	10	εξέδυσαν		'off' loses its form
+Gen 48:9	7	keeps	18	4317	4317	one Greek word, one source tag: Lead [2forwardG4317; rule 2 (prefixed verb: the root verb's piece); keeps the number: @18 'Lead' (hand)
+Gen 48:9	7	words.strongs	19	4317		'forward'
+Gen 48:9	7	words.strongs_base	19	G4317		'forward'
+Gen 48:9	7	abp_surface.form	19	προσάγαγέ		'forward' loses its form
+Gen 49:8	8	held	1			may | have praised you (G1473); held: a G1473 line (DESIGN 9.292 (3)); the pronoun retag already gave the pieces different numbers
+Exo 5:21	9	keeps	12	948	948	one Greek word, one source tag: you caused [2to be abhorredG948; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @12 'to be abhorred' (hand)
+Exo 5:21	9	words.strongs	11	948		'you caused'
+Exo 5:21	9	words.strongs_base	11	G948		'you caused'
+Exo 5:21	9	abp_surface.form	11	εβδελύξατε		'you caused' loses its form
+Exo 8:2	10	keeps	0	1490	1490	one Greek word, one source tag: But if [2should notG1490; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @0 'But if' (auto)
+Exo 8:2	10	words.strongs	1	1490		'should not'
+Exo 8:2	10	words.strongs_base	1	G1490		'should not'
+Exo 8:2	10	abp_surface.form	1	ει δε μη		'should not' loses its form
+Exo 12:30	11	keeps	30	1722	1722	one Greek word, one source tag: one [2inG1722; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @30 'in' (hand)
+Exo 12:30	11	words.strongs	29	1722		'one'
+Exo 12:30	11	words.strongs_base	29	G1722		'one'
+Exo 22:25	12	keeps	15	2007	2007	one Greek word, one source tag: place [2uponG2007; rule 2 (prefixed verb: the root verb's piece); keeps the number: @15 'place' (hand)
+Exo 22:25	12	words.strongs	16	2007		'upon'
+Exo 22:25	12	words.strongs_base	16	G2007		'upon'
+Exo 22:25	12	abp_surface.form	16	επιθήσεις		'upon' loses its form
+Exo 22:30	13	keeps	24	591	591	one Greek word, one source tag: you shall give [2backG591; rule 2 (prefixed verb: the root verb's piece); keeps the number: @24 'you shall give' (hand)
+Exo 22:30	13	words.strongs	25	591		'back'
+Exo 22:30	13	words.strongs_base	25	G591		'back'
+Exo 22:30	13	abp_surface.form	25	αποδώσεις		'back' loses its form
+Exo 28:39	14	keeps	10	2787.1	2787.1	one Greek word, one source tag: a [2turbanG2787.1; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @10 'turban' (hand)
+Exo 28:39	14	words.strongs	9	2787.1		'a'
+Exo 28:39	14	words.strongs_base	9	G2787		'a'
+Exo 28:39	14	abp_surface.form	9	κίδαριν		'a' loses its form
+Exo 32:20	15	keeps	21	4222	4222	one Greek word, one source tag: made [4drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @21 'drink' (hand)
+Exo 32:20	15	words.strongs	20	4222		'made'
+Exo 32:20	15	words.strongs_base	20	G4222		'made'
+Exo 32:20	15	abp_surface.form	20	επότισεν		'made' loses its form
+Exo 35:31	16	keeps	4	4151	4151	one Greek word, one source tag: with [2spiritG4151; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @4 'spirit' (hand)
+Exo 35:31	16	words.strongs	3	4151		'with'
+Exo 35:31	16	words.strongs_base	3	G4151		'with'
+Lev 3:17	17	keeps	1	3544.1	3544.1	one Greek word, one source tag: an [2lawG3544.1; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @1 'law' (hand)
+Lev 3:17	17	words.strongs	0	3544.1		'as an'
+Lev 3:17	17	words.strongs_base	0	G3544		'as an'
+Lev 3:17	17	abp_surface.form	0	νόμιμον		'as an' loses its form
+Lev 8:7	18	keeps	6	2224	2224	one Greek word, one source tag: tied [3aroundG2224; rule 2b (simple verb + a manner / supplied-object piece: the verb); keeps the number: @6 'tied' (hand)
+Lev 8:7	18	words.strongs	7	2224		'around'
+Lev 8:7	18	words.strongs_base	7	G2224		'around'
+Lev 8:7	18	abp_surface.form	7	έζωσεν		'around' loses its form
+Lev 14:7	19	keeps	16	3732.1	3732.1	one Greek word, one source tag: small [2birdG3732.1; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @16 'bird' (hand)
+Lev 14:7	19	words.strongs	15	3732.1		'small'
+Lev 14:7	19	words.strongs_base	15	G3732		'small'
+Lev 14:39	20	keeps	15	1315.1	1315.1	one Greek word, one source tag: if [3was diffusedG1315.1; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @15 'was diffused' (hand)
+Lev 14:39	20	words.strongs	14	1315.1		'if'
+Lev 14:39	20	words.strongs_base	14	G1315		'if'
+Lev 14:39	20	abp_surface.form	14	διεχύθη		'if' loses its form
+Lev 14:49	21	keeps	7	3732.1	3732.1	one Greek word, one source tag: small [2birdsG3732.1; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @7 'birds' (hand)
+Lev 14:49	21	words.strongs	6	3732.1		'small'
+Lev 14:49	21	words.strongs_base	6	G3732		'small'
+Lev 14:49	21	abp_surface.form	6	ορνίθια		'small' loses its form
+Lev 21:10	22	keeps	11	2022	2022	one Greek word, one source tag: one having [5pouredG2022; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @11 'poured' (hand)
+Lev 21:10	22	words.strongs	10	2022		'one having'
+Lev 21:10	22	words.strongs_base	10	G2022		'one having'
+Lev 21:10	22	abp_surface.form	10	επικεχυμένου		'one having' loses its form
+Lev 23:41	23	keeps	2	1858	1858	one Greek word, one source tag: you shall solemnize [2a holidayG1858; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @2 'a holiday' (hand)
+Lev 23:41	23	words.strongs	1	1858		'you shall solemnize'
+Lev 23:41	23	words.strongs_base	1	G1858		'you shall solemnize'
+Lev 23:41	23	abp_surface.form	1	εορτάσετε		'you shall solemnize' loses its form
+Lev 23:41	24	keeps	24	1858	1858	one Greek word, one source tag: you shall solemnize [2a holidayG1858; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @24 'a holiday' (hand)
+Lev 23:41	24	words.strongs	23	1858		'you shall solemnize'
+Lev 23:41	24	words.strongs_base	23	G1858		'you shall solemnize'
+Lev 23:41	24	abp_surface.form	23	εορτάσετε		'you shall solemnize' loses its form
+Num 4:34	25	held	1			Moses | numbered (G1980); held: polarity B - the piece 'Moses' is the English of the neighbouring Greek word <G* (a name)>, whose tag is blank in the source
+Num 5:26	26	keeps	20	4222	4222	one Greek word, one source tag: he will cause [3to drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @20 'to drink' (hand)
+Num 5:26	26	words.strongs	19	4222		'he will cause'
+Num 5:26	26	words.strongs_base	19	G4222		'he will cause'
+Num 5:26	26	abp_surface.form	19	ποτιεί		'he will cause' loses its form
+Num 21:14	27	keeps	5	975	975	one Greek word, one source tag: the [2scrollG975; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @5 'scroll' (hand)
+Num 21:14	27	words.strongs	4	975		'the'
+Num 21:14	27	words.strongs_base	4	G975		'the'
+Num 21:14	27	abp_surface.form	4	βιβλίω		'the' loses its form
+Num 25:11	28	keeps	9	2664	2664	one Greek word, one source tag: caused [2to ceaseG2664; rule 2 (prefixed verb: the root verb's piece); keeps the number: @9 'to cease' (hand)
+Num 25:11	28	words.strongs	8	2664		'caused'
+Num 25:11	28	words.strongs_base	8	G2664		'caused'
+Num 25:11	28	abp_surface.form	8	κατέπαυσε		'caused' loses its form
+Num 27:3	29	keeps	35	3361	3361	one Greek word, one source tag: Let [4notG3361; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @35 'not' (auto)
+Num 27:3	29	words.strongs	34	3361		'Let'
+Num 27:3	29	words.strongs_base	34	G3361		'Let'
+Num 28:6	30	keeps	1	3646	3646	one Greek word, one source tag: It is a [2whole burnt-offeringG3646; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @1 'whole burnt offering' (hand)
+Num 28:6	30	words.strongs	0	3646		'It is a'
+Num 28:6	30	words.strongs_base	0	G3646		'It is a'
+Num 32:30	31	keeps	14	1226.3	1226.3	one Greek word, one source tag: you shall cause [2to pass overG1226.3; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @14 'to pass over' (hand)
+Num 32:30	31	words.strongs	13	1226.3		'you shall cause'
+Num 32:30	31	words.strongs_base	13	G1226		'you shall cause'
+Num 32:30	31	abp_surface.form	13	διαβιβάσετε		'you shall cause' loses its form
+Num 35:33	32	keeps	16	5407.1	5407.1	one Greek word, one source tag: pollutes [3by murderG5407.1; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @16 'by murder' (hand)
+Num 35:33	32	words.strongs	15	5407.1		'pollutes'
+Num 35:33	32	words.strongs_base	15	G5407		'pollutes'
+Num 35:33	32	abp_surface.form	15	φονοκτονεί		'pollutes' loses its form
+Deu 1:28	33	keeps	8	868	868	one Greek word, one source tag: caused [2to abstainG868; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @8 'to abstain' (hand)
+Deu 1:28	33	words.strongs	7	868		'caused'
+Deu 1:28	33	words.strongs_base	7	G868		'caused'
+Deu 1:28	33	abp_surface.form	7	απέστησαν		'caused' loses its form
+Deu 1:46	34	keeps	6	3745	3745	one Greek word, one source tag: as many [2asG3745; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @6 'as many' (hand)
+Deu 1:46	34	words.strongs	7	3745		'as'
+Deu 1:46	34	words.strongs_base	7	G3745		'as'
+Deu 1:46	34	abp_surface.form	7	όσας		'as' loses its form
+Deu 12:18	35	keeps	57	1911	1911	one Greek word, one source tag: you should put [2uponG1911; rule 2 (prefixed verb: the root verb's piece); keeps the number: @57 'you should put' (hand)
+Deu 12:18	35	words.strongs	58	1911		'upon'
+Deu 12:18	35	words.strongs_base	58	G1911		'upon'
+Deu 12:18	35	abp_surface.form	58	επιβάλης		'upon' loses its form
+Deu 28:20	36	keeps	16	1911	1911	one Greek word, one source tag: you should put [2uponG1911; rule 2 (prefixed verb: the root verb's piece); keeps the number: @16 'you should put' (hand)
+Deu 28:20	36	words.strongs	17	1911		'upon'
+Deu 28:20	36	words.strongs_base	17	G1911		'upon'
+Deu 28:20	36	abp_surface.form	17	επιβάλης		'upon' loses its form
+Deu 32:26	37	keeps	4	3973	3973	one Greek word, one source tag: and I will cause [2to ceaseG3973; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @4 'to cease' (hand)
+Deu 32:26	37	words.strongs	3	3973		'and I will cause'
+Deu 32:26	37	words.strongs_base	3	G3973		'and I will cause'
+Deu 32:26	37	abp_surface.form	3	παύσω		'and I will cause' loses its form
+Jos 4:3	38	keeps	20	1246.5	1246.5	one Greek word, one source tag: in carrying [2acrossG1246.5; rule 2 (prefixed verb: the root verb's piece); keeps the number: @20 'in carrying' (hand)
+Jos 4:3	38	words.strongs	21	1246.5		'across'
+Jos 4:3	38	words.strongs_base	21	G1246		'across'
+Jos 4:3	38	abp_surface.form	21	διακομίσαντες		'across' loses its form
+Jos 7:16	39	keeps	5	4317	4317	one Greek word, one source tag: he led [3forwardG4317; rule 2 (prefixed verb: the root verb's piece); keeps the number: @5 'led' (hand)
+Jos 7:16	39	words.strongs	6	4317		'forward'
+Jos 7:16	39	words.strongs_base	6	G4317		'forward'
+Jos 7:16	39	abp_surface.form	6	προσήγαγε		'forward' loses its form
+Jdg 2:12	40	keeps	32	3949	3949	one Greek word, one source tag: provoked [3to angerG3949; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @32 'to anger' (hand)
+Jdg 2:12	40	words.strongs	31	3949		'provoked'
+Jdg 2:12	40	words.strongs_base	31	G3949		'provoked'
+Jdg 2:12	40	abp_surface.form	31	παρώργισαν		'provoked' loses its form
+Jdg 2:14	41	keeps	14	2670.3	2670.3	one Greek word, one source tag: they carried [2away captiveG2670.3; rule 2 (prefixed verb: the root verb's piece); keeps the number: @14 'they carried' (hand)
+Jdg 2:14	41	words.strongs	15	2670.3		'away captive'
+Jdg 2:14	41	words.strongs_base	15	G2670		'away captive'
+Jdg 2:14	41	abp_surface.form	15	κατεπρονόμευσαν		'away captive' loses its form
+Jdg 2:17	42	keeps	10	3949	3949	one Greek word, one source tag: provoked [3to angerG3949; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @10 'to anger' (hand)
+Jdg 2:17	42	words.strongs	9	3949		'provoked'
+Jdg 2:17	42	words.strongs_base	9	G3949		'provoked'
+Jdg 2:17	42	abp_surface.form	9	παρώργισαν		'provoked' loses its form
+Jdg 5:26	43	keeps	14	4973.2	4973.2	one Greek word, one source tag: she struck [2with a hammerG4973.2; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @14 'with a hammer' (hand)
+Jdg 5:26	43	words.strongs	13	4973.2		'she struck'
+Jdg 5:26	43	words.strongs_base	13	G4973		'she struck'
+Jdg 6:11	44	keeps	25	4463	4463	one Greek word, one source tag: beat [2with a rodG4463; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @25 'with a rod' (hand)
+Jdg 6:11	44	words.strongs	24	4463		'beat'
+Jdg 6:11	44	words.strongs_base	24	G4463		'beat'
+Jdg 6:11	44	abp_surface.form	24	εράβδιζε		'beat' loses its form
+Jdg 16:24	45	keeps	24	1830.2	1830.2	one Greek word, one source tag: making [2quite desolateG1830.2; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @24 'quite desolate' (hand)
+Jdg 16:24	45	words.strongs	23	1830.2		'making'
+Jdg 16:24	45	words.strongs_base	23	G1830		'making'
+Jdg 16:24	45	abp_surface.form	23	εξερημούντα		'making' loses its form
+Jdg 19:22	46	keeps	3	18.2	18.2	one Greek word, one source tag: were doing [2goodG18.2; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @3 'good' (hand)
+Jdg 19:22	46	words.strongs	2	18.2		'were doing'
+Jdg 19:22	46	words.strongs_base	2	G18		'were doing'
+Jdg 19:22	46	abp_surface.form	2	αγαθυνθέντων		'were doing' loses its form
+Jdg 20:42	47	keeps	14	2703.1	2703.1	one Greek word, one source tag: fell [3unawaresG2703.1; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @14 'unawares' (hand)
+Jdg 20:42	47	words.strongs	13	2703.1		'fell'
+Jdg 20:42	47	words.strongs_base	13	G2703		'fell'
+Jdg 20:42	47	abp_surface.form	13	κατέφθασεν		'fell' loses its form
+1Sa 2:22	48	held	11			to | the (G3588); held: the article G3588 'to | the' - no rule line decides which piece keeps it
+1Sa 14:27	49	keeps	7	3726	3726	one Greek word, one source tag: binding [3by an oathG3726; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @7 'by an oath' (hand)
+1Sa 14:27	49	words.strongs	6	3726		'binding'
+1Sa 14:27	49	words.strongs_base	6	G3726		'binding'
+1Sa 14:27	49	abp_surface.form	6	ορκίζειν		'binding' loses its form
+1Sa 17:10	50	keeps	19	3439.3	3439.3	one Greek word, one source tag: we will fight [2one on oneG3439.3; rule 2b (simple verb + a manner / supplied-object piece: the verb); keeps the number: @19 'we will fight' (hand)
+1Sa 17:10	50	words.strongs	20	3439.3		'one on one'
+1Sa 17:10	50	words.strongs_base	20	G3439		'one on one'
+1Sa 17:10	50	abp_surface.form	20	μονομαχήσομεν		'one on one' loses its form
+1Sa 18:17	51	held	30			Let not | be (G3361); held: polarity B - the piece 'be' is the English of the neighbouring Greek word <G1510.5>, whose tag is blank in the source
+1Sa 23:12	52	held	3			Shall | deliver up (G1487); held: polarity B - the piece 'deliver up' is the English of the neighbouring Greek word <G3860>, whose tag is blank in the source
+1Sa 23:17	53	held	8			shall | find you (G1473); held: a G1473 line (DESIGN 9.292 (3)); the pronoun retag already gave the pieces different numbers
+1Sa 25:26	54	keeps	8	2198	2198	one Greek word, one source tag: as [2livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @8 'lives' (hand)
+1Sa 25:26	54	words.strongs	7	2198		'as'
+1Sa 25:26	54	words.strongs_base	7	G2198		'as'
+1Sa 25:26	54	abp_surface.form	7	ζη		'as' loses its form
+1Sa 30:11	55	keeps	22	4222	4222	one Greek word, one source tag: they gave [3to drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @22 'to drink' (hand)
+1Sa 30:11	55	words.strongs	21	4222		'they gave'
+1Sa 30:11	55	words.strongs_base	21	G4222		'they gave'
+1Sa 30:11	55	abp_surface.form	21	επότισαν		'they gave' loses its form
+2Sa 13:15	57	keeps	5	3411.1	3411.1	one Greek word, one source tag: with an [3hatredG3411.1; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @5 'hatred' (hand)
+2Sa 13:15	57	words.strongs	4	3411.1		'with an'
+2Sa 13:15	57	words.strongs_base	4	G3411		'with an'
+2Sa 14:19	58	keeps	22	2198	2198	one Greek word, one source tag: As [2livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @22 'lives' (hand)
+2Sa 14:19	58	words.strongs	21	2198		'As'
+2Sa 14:19	58	words.strongs_base	21	G2198		'As'
+2Sa 14:19	58	abp_surface.form	21	ζη		'As' loses its form
+2Sa 14:25	59	keeps	10	133.1	133.1	one Greek word, one source tag: as [2praiseworthyG133.1; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @10 'praiseworthy' (hand)
+2Sa 14:25	59	words.strongs	9	133.1		'as'
+2Sa 14:25	59	words.strongs_base	9	G133		'as'
+2Sa 14:25	59	abp_surface.form	9	αινετός		'as' loses its form
+2Sa 15:21	60	keeps	11	2198	2198	one Greek word, one source tag: as [4livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @11 'lives' (hand)
+2Sa 15:21	60	words.strongs	10	2198		'as'
+2Sa 15:21	60	words.strongs_base	10	G2198		'as'
+2Sa 15:21	60	abp_surface.form	10	ζη		'as' loses its form
+2Sa 19:13	61	keeps	23	1508	1508	one Greek word, one source tag: if [2notG1508; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @23 'if' (auto)
+2Sa 19:13	61	words.strongs	24	1508		'not'
+2Sa 19:13	61	words.strongs_base	24	G1508		'not'
+2Sa 19:13	61	abp_surface.form	23		ει μη	the form moves to the kept row 'if'
+2Sa 19:13	61	abp_surface.form	24	ει μη		'not' loses its form
+2Sa 19:15	62	keeps	23	1226.3	1226.3	one Greek word, one source tag: to cause [3to pass overG1226.3; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @23 'to pass over' (hand)
+2Sa 19:15	62	words.strongs	22	1226.3		'to cause'
+2Sa 19:15	62	words.strongs_base	22	G1226		'to cause'
+2Sa 19:15	62	abp_surface.form	22	διαβιβάσαι		'to cause' loses its form
+2Sa 19:21	63	held	9			should not | be put to death (G3756); held: polarity B - the piece 'be put to death' is the English of the neighbouring Greek word <G2289>, whose tag is blank in the source
+2Sa 19:41	64	keeps	25	1226.3	1226.3	one Greek word, one source tag: caused [5to pass overG1226.3; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @25 'to pass over' (hand)
+2Sa 19:41	64	words.strongs	24	1226.3		'caused'
+2Sa 19:41	64	words.strongs_base	24	G1226		'caused'
+2Sa 19:41	64	abp_surface.form	24	διεβίβασαν		'caused' loses its form
+2Sa 23:15	65	keeps	7	4222	4222	one Greek word, one source tag: will give [3to drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @7 'to drink' (hand)
+2Sa 23:15	65	words.strongs	6	4222		'will give'
+2Sa 23:15	65	words.strongs_base	6	G4222		'will give'
+2Sa 23:15	65	abp_surface.form	6	ποτιεί		'will give' loses its form
+1Ki 1:1	66	keeps	9	4016	4016	one Greek word, one source tag: they put [2aroundG4016; rule 2 (prefixed verb: the root verb's piece); keeps the number: @9 'they put' (hand)
+1Ki 1:1	66	words.strongs	10	4016		'around'
+1Ki 1:1	66	words.strongs_base	10	G4016		'around'
+1Ki 1:1	66	abp_surface.form	10	περιέβαλλον		'around' loses its form
+1Ki 2:8	67	held	40			I shall not put | to death (G1487); held: polarity B - the piece 'to death' is the English of the neighbouring Greek word <G2289>, whose tag is blank in the source
+1Ki 2:26	68	held	25			I will not put | to death (G3756); held: polarity B - the piece 'to death' is the English of the neighbouring Greek word <G2289>, whose tag is blank in the source
+1Ki 3:26	69	keeps	36	3361	3361	one Greek word, one source tag: let [2notG3361; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @36 'not' (auto)
+1Ki 3:26	69	words.strongs	35	3361		'let'
+1Ki 3:26	69	words.strongs_base	35	G3361		'let'
+1Ki 14:15	70	keeps	42	3949	3949	one Greek word, one source tag: provoking [3to angerG3949; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @42 'to anger' (hand)
+1Ki 14:15	70	words.strongs	41	3949		'provoking'
+1Ki 14:15	70	words.strongs_base	41	G3949		'provoking'
+1Ki 14:15	70	abp_surface.form	41	παροργίζοντες		'provoking' loses its form
+1Ki 16:2	71	keeps	23	1814.2	1814.2	one Greek word, one source tag: led [3into sinG1814.2; rule 2 (prefixed verb: the root verb's piece); keeps the number: @23 'into sin' (hand)
+1Ki 16:2	71	words.strongs	22	1814.2		'led'
+1Ki 16:2	71	words.strongs_base	22	G1814		'led'
+1Ki 16:2	71	abp_surface.form	22	εξήμαρτες		'led' loses its form
+1Ki 16:33	72	keeps	13	3949	3949	one Greek word, one source tag: to provoke [5to angerG3949; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @13 'to anger' (hand)
+1Ki 16:33	72	words.strongs	12	3949		'to provoke'
+1Ki 16:33	72	words.strongs_base	12	G3949		'to provoke'
+1Ki 16:33	72	abp_surface.form	12	παροργίσαι		'to provoke' loses its form
+1Ki 17:12	73	keeps	5	2198	2198	one Greek word, one source tag: As [3livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @5 'lives' (hand)
+1Ki 17:12	73	words.strongs	4	2198		'As'
+1Ki 17:12	73	words.strongs_base	4	G2198		'As'
+1Ki 17:12	73	abp_surface.form	4	ζη		'As' loses its form
+1Ki 18:10	74	keeps	1	2198	2198	one Greek word, one source tag: As [3livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @1 'lives' (hand)
+1Ki 18:10	74	words.strongs	0	2198		'As'
+1Ki 18:10	74	words.strongs_base	0	G2198		'As'
+1Ki 18:10	74	abp_surface.form	0	ζη		'As' loses its form
+1Ki 18:15	75	keeps	4	2198	2198	one Greek word, one source tag: As [4livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @4 'lives' (hand)
+1Ki 18:15	75	words.strongs	3	2198		'As'
+1Ki 18:15	75	words.strongs_base	3	G2198		'As'
+1Ki 18:15	75	abp_surface.form	3	ζη		'As' loses its form
+1Ki 21:26	76	keeps	2	948	948	one Greek word, one source tag: he acted [2abhorrentG948; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @2 'abhorrent' (hand)
+1Ki 21:26	76	words.strongs	1	948		'he acted'
+1Ki 21:26	76	words.strongs_base	1	G948		'he acted'
+1Ki 21:26	76	abp_surface.form	1	εβδελύχθη		'he acted' loses its form
+2Ki 2:4	77	keeps	21	2198	2198	one Greek word, one source tag: as [2livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @21 'lives' (hand)
+2Ki 2:4	77	words.strongs	20	2198		'as'
+2Ki 2:4	77	words.strongs_base	20	G2198		'as'
+2Ki 2:4	77	abp_surface.form	20	ζη		'as' loses its form
+2Ki 2:6	78	keeps	21	2198	2198	one Greek word, one source tag: as [2livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @21 'lives' (hand)
+2Ki 2:6	78	words.strongs	20	2198		'as'
+2Ki 2:6	78	words.strongs_base	20	G2198		'as'
+2Ki 2:6	78	abp_surface.form	20	ζη		'as' loses its form
+2Ki 3:14	79	keeps	4	2198	2198	one Greek word, one source tag: As [4livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @4 'lives' (hand)
+2Ki 3:14	79	words.strongs	3	2198		'As'
+2Ki 3:14	79	words.strongs_base	3	G2198		'As'
+2Ki 3:14	79	abp_surface.form	3	ζη		'As' loses its form
+2Ki 4:30	80	keeps	10	2198	2198	one Greek word, one source tag: as [2livesG2198; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @10 'lives' (hand)
+2Ki 4:30	80	words.strongs	9	2198		'as'
+2Ki 4:30	80	words.strongs_base	9	G2198		'as'
+2Ki 4:30	80	abp_surface.form	9	ζη		'as' loses its form
+2Ki 9:30	81	keeps	10	4741.4	4741.4	one Greek word, one source tag: she tinged [2with antimonyG4741.4; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @10 'with antimony' (hand)
+2Ki 9:30	81	words.strongs	9	4741.4		'she tinged'
+2Ki 9:30	81	words.strongs_base	9	G4741		'she tinged'
+2Ki 9:30	81	abp_surface.form	9	εστιμίσατο		'she tinged' loses its form
+2Ki 10:5	82	held	30			We will not give | reign (G3756); held: polarity B - the piece 'reign' is the English of the neighbouring Greek word <G936>, whose tag is blank in the source
+2Ki 11:16	83	keeps	1	2007	2007	one Greek word, one source tag: they put [2uponG2007; rule 2 (prefixed verb: the root verb's piece); keeps the number: @1 'they put' (hand)
+2Ki 11:16	83	words.strongs	2	2007		'upon'
+2Ki 11:16	83	words.strongs_base	2	G2007		'upon'
+2Ki 11:16	83	abp_surface.form	2	επέθηκαν		'upon' loses its form
+2Ki 17:11	84	keeps	23	3949	3949	one Greek word, one source tag: to provoke [3to angerG3949; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @23 'to anger' (hand)
+2Ki 17:11	84	words.strongs	22	3949		'to provoke'
+2Ki 17:11	84	words.strongs_base	22	G3949		'to provoke'
+2Ki 17:11	84	abp_surface.form	22	παροργίσαι		'to provoke' loses its form
+1Ch 24:6	85	keeps	37	3965	3965	one Greek word, one source tag: of the [2familyG3965; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @37 'family' (hand)
+1Ch 24:6	85	words.strongs	36	3965		'of the'
+1Ch 24:6	85	words.strongs_base	36	G3965		'of the'
+1Ch 24:6	85	abp_surface.form	36	πατριάς		'of the' loses its form
+1Ch 24:6	86	keeps	45	3965	3965	one Greek word, one source tag: of the [2familyG3965; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @45 'family' (hand)
+1Ch 24:6	86	words.strongs	44	3965		'of the'
+1Ch 24:6	86	words.strongs_base	44	G3965		'of the'
+1Ch 24:6	86	abp_surface.form	44	πατριάς		'of the' loses its form
+2Ch 4:12	87	keeps	1	4769	4769	one Greek word, one source tag: making [2columnsG4769; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @1 'columns' (hand)
+2Ch 4:12	87	words.strongs	0	4769		'making'
+2Ch 4:12	87	words.strongs_base	0	G4769		'making'
+2Ch 4:12	87	abp_surface.form	0	στύλους		'making' loses its form
+2Ch 14:11	88	held	50			Let not | prevail (G3361); held: polarity B - the piece 'prevail' is the English of the neighbouring Greek word <G2729>, whose tag is blank in the source
+2Ch 21:8	89	keeps	12	936	936	one Greek word, one source tag: they gave [2reignG936; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @12 'reign' (hand)
+2Ch 21:8	89	words.strongs	11	936		'they gave'
+2Ch 21:8	89	words.strongs_base	11	G936		'they gave'
+2Ch 21:8	89	abp_surface.form	11	εβασίλευσαν		'they gave' loses its form
+2Ch 23:15	90	keeps	1	2007	2007	one Greek word, one source tag: they placed [2uponG2007; rule 2 (prefixed verb: the root verb's piece); keeps the number: @1 'they placed' (hand)
+2Ch 23:15	90	words.strongs	2	2007		'upon'
+2Ch 23:15	90	words.strongs_base	2	G2007		'upon'
+2Ch 23:15	90	abp_surface.form	2	επέθηκαν		'upon' loses its form
+2Ch 24:22	91	keeps	18	2289	2289	one Greek word, one source tag: he put [2to deathG2289; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @18 'to death' (hand)
+2Ch 24:22	91	words.strongs	17	2289		'he put'
+2Ch 24:22	91	words.strongs_base	17	G2289		'he put'
+2Ch 24:22	91	abp_surface.form	17	εθανάτωσε		'he put' loses its form
+2Ch 25:7	92	held	9			let not | go (G3361); held: polarity B - the piece 'go' is the English of the neighbouring Greek word <G4198>, whose tag is blank in the source
+Neh 4:11	93	keeps	21	2664	2664	one Greek word, one source tag: should cause [3to ceaseG2664; rule 2 (prefixed verb: the root verb's piece); keeps the number: @21 'to cease' (hand)
+Neh 4:11	93	words.strongs	20	2664		'should cause'
+Neh 4:11	93	words.strongs_base	20	G2664		'should cause'
+Neh 4:11	93	abp_surface.form	20	καταπαυσώμεν		'should cause' loses its form
+Job 3:7	94	keeps	9	3361	3361	one Greek word, one source tag: may [2notG3361; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @9 'not' (auto)
+Job 3:7	94	words.strongs	8	3361		'may'
+Job 3:7	94	words.strongs_base	8	G3361		'may'
+Job 3:9	95	keeps	17	3361	3361	one Greek word, one source tag: may [3notG3361; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @17 'not' (auto)
+Job 3:9	95	words.strongs	16	3361		'may'
+Job 3:9	95	words.strongs_base	16	G3361		'may'
+Job 5:1	96	held	6			if | any (G1536); held: rule 4n keeps 'any', whose form carries a no-break space (ει\xa0τινα); the plain-space form is on the piece that would lose it
+Job 9:17	97	held	2			He should | obliterate me; (G1473); held: a G1473 line (DESIGN 9.292 (3)); the pronoun retag already gave the pieces different numbers
+Job 12:6	98	keeps	2	3949	3949	one Greek word, one source tag: provoke [3to angerG3949; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @2 'to anger' (hand)
+Job 12:6	98	words.strongs	1	3949		'provoke'
+Job 12:6	98	words.strongs_base	1	G3949		'provoke'
+Job 12:6	98	abp_surface.form	1	παροργίζουσι		'provoke' loses its form
+Job 30:1	99	keeps	12	1847	1847	one Greek word, one source tag: I treated [2with contemptG1847; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @12 'with contempt' (hand)
+Job 30:1	99	words.strongs	11	1847		'I treated'
+Job 30:1	99	words.strongs_base	11	G1847		'I treated'
+Job 30:1	99	abp_surface.form	11	εξουδένουν		'I treated' loses its form
+Job 38:6	100	keeps	10	906	906	one Greek word, one source tag: laying [2foundationG906; rule 2b (simple verb + a manner / supplied-object piece: the verb); keeps the number: @10 'laying' (hand)
+Job 38:6	100	words.strongs	11	906		'foundation'
+Job 38:6	100	words.strongs_base	11	G906		'foundation'
+Job 38:6	100	abp_surface.form	11	βαλών		'foundation' loses its form
+Job 42:6	101	keeps	2	5336.3	5336.3	one Greek word, one source tag: I treated [2as worthlessG5336.3; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @2 'as worthless' (hand)
+Job 42:6	101	words.strongs	1	5336.3		'I treated'
+Job 42:6	101	words.strongs_base	1	G5336		'I treated'
+Job 42:6	101	abp_surface.form	1	εφαύλισα		'I treated' loses its form
+Psa 22:18	102	keeps	0	1266	1266	one Greek word, one source tag: They divided [2into partsG1266; rule 2 (prefixed verb: the root verb's piece); keeps the number: @0 'They divided' (hand)
+Psa 22:18	102	words.strongs	1	1266		'into parts'
+Psa 22:18	102	words.strongs_base	1	G1266		'into parts'
+Psa 22:18	102	abp_surface.form	1	διεμερίσαντο		'into parts' loses its form
+Psa 35:19	103	keeps	1	3361	3361	one Greek word, one source tag: May [5notG3361; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @1 'not' (auto)
+Psa 35:19	103	words.strongs	0	3361		'May'
+Psa 35:19	103	words.strongs_base	0	G3361		'May'
+Psa 41:8	104	held	4			me | , saying, (G1473); held: a G1473 line (DESIGN 9.292 (3)); the pronoun retag already gave the pieces different numbers
+Psa 45:17	105	keeps	1	3403	3403	one Greek word, one source tag: I will make [2rememberedG3403; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @1 'remembered' (hand)
+Psa 45:17	105	words.strongs	0	3403		'I will make'
+Psa 45:17	105	words.strongs_base	0	G3403		'I will make'
+Psa 45:17	105	abp_surface.form	0	μνησθήσομαι		'I will make' loses its form
+Psa 46:9	106	keeps	0	465.3	465.3	one Greek word, one source tag: Taking away [2in returnG465.3; rule 2 (prefixed verb: the root verb's piece); keeps the number: @0 'Taking away' (hand)
+Psa 46:9	106	words.strongs	1	465.3		'in return'
+Psa 46:9	106	words.strongs_base	1	G465		'in return'
+Psa 46:9	106	abp_surface.form	1	ανταναιρών		'in return' loses its form
+Psa 66:7	107	keeps	19	5312	5312	one Greek word, one source tag: raise [2up highG5312; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @19 'up high' (hand)
+Psa 66:7	107	words.strongs	18	5312		'raise'
+Psa 66:7	107	words.strongs_base	18	G5312		'raise'
+Psa 66:7	107	abp_surface.form	18	υψούσθωσαν		'raise' loses its form
+Psa 66:8	108	keeps	7	190.9	190.9	one Greek word, one source tag: cause [4to be heardG190.9; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @7 'to be heard' (hand)
+Psa 66:8	108	words.strongs	6	190.9		'cause'
+Psa 66:8	108	words.strongs_base	6	G190		'cause'
+Psa 66:8	108	abp_surface.form	6	ακουτίσατε		'cause' loses its form
+Psa 66:18	109	keeps	7	3361	3361	one Greek word, one source tag: let [2notG3361; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @7 'not' (auto)
+Psa 66:18	109	words.strongs	6	3361		'let'
+Psa 66:18	109	words.strongs_base	6	G3361		'let'
+Psa 69:21	110	keeps	13	4222	4222	one Greek word, one source tag: they gave [3to drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @13 'to drink' (hand)
+Psa 69:21	110	words.strongs	12	4222		'they gave'
+Psa 69:21	110	words.strongs_base	12	G4222		'they gave'
+Psa 69:21	110	abp_surface.form	12	επότισάν		'they gave' loses its form
+Psa 74:1	111	keeps	7	3710	3710	one Greek word, one source tag: Why [2provoked to angerG3710; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @7 'provoked to anger' (hand)
+Psa 74:1	111	words.strongs	6	3710		'Why'
+Psa 74:1	111	words.strongs_base	6	G3710		'Why'
+Psa 74:1	111	abp_surface.form	6	ωργίσθη		'Why' loses its form
+Psa 74:13	112	keeps	1	2901	2901	one Greek word, one source tag: held [3in checkG2901; rule 2b (simple verb + a manner / supplied-object piece: the verb); keeps the number: @1 'held' (hand)
+Psa 74:13	112	words.strongs	2	2901		'in check'
+Psa 74:13	112	words.strongs_base	2	G2901		'in check'
+Psa 74:13	112	abp_surface.form	2	εκραταίωσας		'in check' loses its form
+Psa 76:8	113	keeps	4	190.9	190.9	one Greek word, one source tag: you caused [2to be heardG190.9; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @4 'to be heard' (hand)
+Psa 76:8	113	words.strongs	3	190.9		'you caused'
+Psa 76:8	113	words.strongs_base	3	G190		'you caused'
+Psa 76:8	113	abp_surface.form	3	ηκούτισας		'you caused' loses its form
+Psa 77:9	114	held	0			Shall | forget (G3361); held: polarity B - the piece 'forget' is the English of the neighbouring Greek word <G1950>, whose tag is blank in the source
+Psa 78:59	115	keeps	7	1847	1847	one Greek word, one source tag: he treated [2with contemptG1847; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @7 'with contempt' (hand)
+Psa 78:59	115	words.strongs	6	1847		'he treated'
+Psa 78:59	115	words.strongs_base	6	G1847		'he treated'
+Psa 78:59	115	abp_surface.form	6	εξουδένωσε		'he treated' loses its form
+Psa 102:17	116	keeps	9	1847	1847	one Greek word, one source tag: treat [2with contemptG1847; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @9 'with contempt' (hand)
+Psa 102:17	116	words.strongs	8	1847		'treat'
+Psa 102:17	116	words.strongs_base	8	G1847		'treat'
+Psa 102:17	116	abp_surface.form	8	εξουδένωσε		'treat' loses its form
+Psa 104:14	117	keeps	2	1816	1816	one Greek word, one source tag: causing [2to rise upG1816; rule 2 (prefixed verb: the root verb's piece); keeps the number: @2 'to rise up' (hand)
+Psa 104:14	117	words.strongs	1	1816		'causing'
+Psa 104:14	117	words.strongs_base	1	G1816		'causing'
+Psa 104:14	117	abp_surface.form	1	εξανατέλλων		'causing' loses its form
+Psa 104:15	118	keeps	7	2432.1	2432.1	one Greek word, one source tag: to make [2happyG2432.1; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @7 'happy' (hand)
+Psa 104:15	118	words.strongs	6	2432.1		'to make'
+Psa 104:15	118	words.strongs_base	6	G2432		'to make'
+Psa 104:15	118	abp_surface.form	6	ιλαρύναι		'to make' loses its form
+Psa 106:24	119	keeps	2	1847	1847	one Greek word, one source tag: they treated [3with contemptG1847; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @2 'with contempt' (hand)
+Psa 106:24	119	words.strongs	1	1847		'they treated'
+Psa 106:24	119	words.strongs_base	1	G1847		'they treated'
+Psa 106:24	119	abp_surface.form	1	εξουδένωσαν		'they treated' loses its form
+Psa 108:13	120	keeps	8	1847	1847	one Greek word, one source tag: shall treat [2with contemptG1847; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @8 'with contempt' (hand)
+Psa 108:13	120	words.strongs	7	1847		'shall treat'
+Psa 108:13	120	words.strongs_base	7	G1847		'shall treat'
+Psa 108:13	120	abp_surface.form	7	εξουδενώσει		'shall treat' loses its form
+Psa 109:29	121	keeps	7	4016	4016	one Greek word, one source tag: let them put [2aroundG4016; rule 2 (prefixed verb: the root verb's piece); keeps the number: @7 'let them put' (hand)
+Psa 109:29	121	words.strongs	8	4016		'around'
+Psa 109:29	121	words.strongs_base	8	G4016		'around'
+Psa 109:29	121	abp_surface.form	8	περιβαλέσθωσαν		'around' loses its form
+Psa 110:5	122	keeps	4	4917	4917	one Greek word, one source tag: fractured [2in piecesG4917; rule 2 (prefixed verb: the root verb's piece); keeps the number: @4 'fractured' (hand)
+Psa 110:5	122	words.strongs	5	4917		'in pieces'
+Psa 110:5	122	words.strongs_base	5	G4917		'in pieces'
+Psa 110:5	122	abp_surface.form	5	συνέθλασεν		'in pieces' loses its form
+Psa 119:90	123	keeps	8	2311	2311	one Greek word, one source tag: You laid [3foundationG2311; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @8 'foundation' (hand)
+Psa 119:90	123	words.strongs	7	2311		'You laid'
+Psa 119:90	123	words.strongs_base	7	G2311		'You laid'
+Psa 119:90	123	abp_surface.form	7	εθεμελίωσας		'You laid' loses its form
+Psa 132:17	124	keeps	2	1816	1816	one Greek word, one source tag: I will cause [2to rise upG1816; rule 2 (prefixed verb: the root verb's piece); keeps the number: @2 'to rise up' (hand)
+Psa 132:17	124	words.strongs	1	1816		'I will cause'
+Psa 132:17	124	words.strongs_base	1	G1816		'I will cause'
+Psa 132:17	124	abp_surface.form	1	εξανατελώ		'I will cause' loses its form
+Psa 141:8	125	keeps	12	465.3	465.3	one Greek word, one source tag: take away [2in returnG465.3; rule 2 (prefixed verb: the root verb's piece); keeps the number: @12 'take away' (hand)
+Psa 141:8	125	words.strongs	13	465.3		'in return'
+Psa 141:8	125	words.strongs_base	13	G465		'in return'
+Psa 141:8	125	abp_surface.form	13	αντανέλης		'in return' loses its form
+Psa 142:7	126	keeps	0	1806	1806	one Greek word, one source tag: Lead [2outG1806; rule 2 (prefixed verb: the root verb's piece); keeps the number: @0 'Lead' (hand)
+Psa 142:7	126	words.strongs	1	1806		'out'
+Psa 142:7	126	words.strongs_base	1	G1806		'out'
+Psa 142:7	126	abp_surface.form	1	εξάγαγε		'out' loses its form
+Psa 147:8	127	keeps	13	1816	1816	one Greek word, one source tag: one causing [2to rise upG1816; rule 2 (prefixed verb: the root verb's piece); keeps the number: @13 'to rise up' (hand)
+Psa 147:8	127	words.strongs	12	1816		'one causing'
+Psa 147:8	127	words.strongs_base	12	G1816		'one causing'
+Psa 147:8	127	abp_surface.form	12	εξανατέλλοντι		'one causing' loses its form
+Pro 1:10	128	held	2			caused | to wander you (G1473); held: a G1473 line (DESIGN 9.292 (3)); the pronoun retag already gave the pieces different numbers
+Pro 5:5	129	keeps	5	2609	2609	one Greek word, one source tag: lead [4downG2609; rule 2 (prefixed verb: the root verb's piece); keeps the number: @5 'lead' (hand)
+Pro 5:5	129	words.strongs	6	2609		'down'
+Pro 5:5	129	words.strongs_base	6	G2609		'down'
+Pro 5:5	129	abp_surface.form	6	κατάγουσι		'down' loses its form
+Pro 8:35	130	keeps	8	2090	2090	one Greek word, one source tag: in them [2is preparedG2090; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @8 'is prepared' (hand)
+Pro 8:35	130	words.strongs	7	2090		'in them'
+Pro 8:35	130	words.strongs_base	7	G2090		'in them'
+Pro 8:35	130	abp_surface.form	7	ετοιμάζεται		'in them' loses its form
+Pro 16:29	131	keeps	3	633.4	633.4	one Greek word, one source tag: puts [2to testG633.4; rule 2 (prefixed verb: the root verb's piece); keeps the number: @3 'to test' (hand)
+Pro 16:29	131	words.strongs	2	633.4		'puts'
+Pro 16:29	131	words.strongs_base	2	G633		'puts'
+Pro 21:12	132	keeps	6	5336.3	5336.3	one Greek word, one source tag: he treats [2as worthlessG5336.3; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @6 'as worthless' (hand)
+Pro 21:12	132	words.strongs	5	5336.3		'he treats'
+Pro 21:12	132	words.strongs_base	5	G5336		'he treats'
+Pro 21:12	132	abp_surface.form	5	φαυλίζει		'he treats' loses its form
+Pro 24:31	133	keeps	6	5527.1	5527.1	one Greek word, one source tag: it shall become [2overgrownG5527.1; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @6 'overgrown' (hand)
+Pro 24:31	133	words.strongs	5	5527.1		'it shall become'
+Pro 24:31	133	words.strongs_base	5	G5527		'it shall become'
+Pro 25:12	134	keeps	7	3056	3056	one Greek word, one source tag: so a [2wordG3056; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @7 'word' (hand)
+Pro 25:12	134	words.strongs	6	3056		'so a'
+Pro 25:12	134	words.strongs_base	6	G3056		'so a'
+Pro 27:9	135	keeps	6	5059.6	5059.6	one Greek word, one source tag: make [2happyG5059.6; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @6 'happy' (hand)
+Pro 27:9	135	words.strongs	5	5059.6		'make'
+Pro 27:9	135	words.strongs_base	5	G5059		'make'
+Pro 27:9	135	abp_surface.form	5	τέρπεται		'make' loses its form
+Pro 27:23	136	keeps	6	2186	2186	one Greek word, one source tag: you shall set [2overG2186; rule 2 (prefixed verb: the root verb's piece); keeps the number: @6 'you shall set' (hand)
+Pro 27:23	136	words.strongs	7	2186		'over'
+Pro 27:23	136	words.strongs_base	7	G2186		'over'
+Pro 27:23	136	abp_surface.form	7	επιστήσεις		'over' loses its form
+Pro 28:4	137	keeps	12	4016	4016	one Greek word, one source tag: put [2aroundG4016; rule 2 (prefixed verb: the root verb's piece); keeps the number: @12 'put' (hand)
+Pro 28:4	137	words.strongs	13	4016		'around'
+Pro 28:4	137	words.strongs_base	13	G4016		'around'
+Pro 28:4	137	abp_surface.form	13	περιβάλλουσιν		'around' loses its form
+Ecc 5:6	138	keeps	7	1814.2	1814.2	one Greek word, one source tag: to lead [2into sinG1814.2; rule 2 (prefixed verb: the root verb's piece); keeps the number: @7 'into sin' (hand)
+Ecc 5:6	138	words.strongs	6	1814.2		'to lead'
+Ecc 5:6	138	words.strongs_base	6	G1814		'to lead'
+Ecc 5:6	138	abp_surface.form	6	εξαμαρτείν		'to lead' loses its form
+Ecc 7:7	139	keeps	3	4064	4064	one Greek word, one source tag: drives [2madG4064; rule 2 (prefixed verb: the root verb's piece); keeps the number: @3 'drives' (hand)
+Ecc 7:7	139	words.strongs	4	4064		'mad'
+Ecc 7:7	139	words.strongs_base	4	G4064		'mad'
+Ecc 7:7	139	abp_surface.form	4	περιφέρει		'mad' loses its form
+Son 7:12	140	keeps	9	435.2	435.2	one Greek word, one source tag: if [2bloomedG435.2; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @9 'bloomed' (hand)
+Son 7:12	140	words.strongs	8	435.2		'if'
+Son 7:12	140	words.strongs_base	8	G435		'if'
+Son 7:12	140	abp_surface.form	8	ήνθησεν		'if' loses its form
+Son 7:12	141	keeps	13	435.2	435.2	one Greek word, one source tag: if [3bloomedG435.2; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @13 'bloomed' (hand)
+Son 7:12	141	words.strongs	12	435.2		'if'
+Son 7:12	141	words.strongs_base	12	G435		'if'
+Son 7:12	141	abp_surface.form	12	ήνθησαν		'if' loses its form
+Isa 8:16	142	keeps	2	5318	5318	one Greek word, one source tag: the ones [7apparentG5318; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @2 'apparent' (hand)
+Isa 8:16	142	words.strongs	1	5318		'the ones'
+Isa 8:16	142	words.strongs_base	1	G5318		'the ones'
+Isa 8:16	142	abp_surface.form	1	φανεροί		'the ones' loses its form
+Isa 15:2	143	held	3			For | shall be destroyed (G622); held: polarity B - the piece 'For' is the English of the neighbouring Greek word <G1063>, whose tag is blank in the source
+Isa 17:6	144	keeps	2	2641	2641	one Greek word, one source tag: as if [2should be left behindG2641; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @2 'should be left behind' (hand)
+Isa 17:6	144	words.strongs	1	2641		'as if'
+Isa 17:6	144	words.strongs_base	1	G2641		'as if'
+Isa 17:6	144	abp_surface.form	1	καταλειφθή		'as if' loses its form
+Isa 29:16	145	held	24			You did | make (G1473); held: a G1473 line (DESIGN 9.292 (3)); the pronoun retag already gave the pieces different numbers
+Isa 37:26	146	keeps	15	1830.2	1830.2	one Greek word, one source tag: to make [4desolateG1830.2; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @15 'desolate' (hand)
+Isa 37:26	146	words.strongs	14	1830.2		'to make'
+Isa 37:26	146	words.strongs_base	14	G1830		'to make'
+Isa 37:26	146	abp_surface.form	14	εξερημώσαι		'to make' loses its form
+Isa 42:15	147	keeps	1	2049	2049	one Greek word, one source tag: I will make [4desolateG2049; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @1 'desolate' (hand)
+Isa 42:15	147	words.strongs	0	2049		'I will make'
+Isa 42:15	147	words.strongs_base	0	G2049		'I will make'
+Isa 42:15	147	abp_surface.form	0	ερημώσω		'I will make' loses its form
+Isa 49:7	148	keeps	12	5336.3	5336.3	one Greek word, one source tag: one treating [2as worthlessG5336.3; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @12 'as worthless' (hand)
+Isa 49:7	148	words.strongs	11	5336.3		'one treating'
+Isa 49:7	148	words.strongs_base	11	G5336		'one treating'
+Isa 49:7	148	abp_surface.form	11	φαυλίζοντα		'one treating' loses its form
+Isa 63:1	149	keeps	7	2062.2	2062.2	one Greek word, one source tag: with [2dyed redG2062.2; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @7 'dyed red' (hand)
+Isa 63:1	149	words.strongs	6	2062.2		'with'
+Isa 63:1	149	words.strongs_base	6	G2062		'with'
+Jer 3:18	150	keeps	29	2624.1	2624.1	one Greek word, one source tag: I caused [2to inheritG2624.1; rule 2 (prefixed verb: the root verb's piece); keeps the number: @29 'to inherit' (hand)
+Jer 3:18	150	words.strongs	28	2624.1		'I caused'
+Jer 3:18	150	words.strongs_base	28	G2624		'I caused'
+Jer 3:18	150	abp_surface.form	28	κατεκληρονόμησα		'I caused' loses its form
+Jer 5:9	151	held	11			shall not | take vengeance (G3756); held: polarity B - the piece 'take vengeance' is the English of the neighbouring Greek word <G1556>, whose tag is blank in the source
+Jer 7:19	152	keeps	1	3361	3361	one Greek word, one source tag: Do [2notG3361; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @1 'not' (auto)
+Jer 7:19	152	words.strongs	0	3361		'Do'
+Jer 7:19	152	words.strongs_base	0	G3361		'Do'
+Jer 9:16	153	keeps	15	1883.4	1883.4	one Greek word, one source tag: I will send [3as a successorG1883.4; rule 2 (prefixed verb: the root verb's piece); keeps the number: @15 'I will send' (hand)
+Jer 9:16	153	words.strongs	16	1883.4		'as a successor'
+Jer 9:16	153	words.strongs_base	16	G1883		'as a successor'
+Jer 9:16	153	abp_surface.form	16	επαποστελώ		'as a successor' loses its form
+Jer 10:23	154	keeps	14	2734.2	2734.2	one Greek word, one source tag: keep [2straightG2734.2; rule 2 (prefixed verb: the root verb's piece); keeps the number: @14 'straight' (hand)
+Jer 10:23	154	words.strongs	13	2734.2		'keep'
+Jer 10:23	154	words.strongs_base	13	G2734		'keep'
+Jer 35:2	155	keeps	19	4222	4222	one Greek word, one source tag: give them [2to drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @19 'to drink' (hand)
+Jer 35:2	155	words.strongs	18	4222		'give them'
+Jer 35:2	155	words.strongs_base	18	G4222		'give them'
+Jer 35:2	155	abp_surface.form	18	ποτιείς		'give them' loses its form
+Jer 38:21	156	keeps	1	1508	1508	one Greek word, one source tag: if [2do notG1508; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @1 'if' (auto)
+Jer 38:21	156	words.strongs	2	1508		'do not'
+Jer 38:21	156	words.strongs_base	2	G1508		'do not'
+Jer 38:21	156	abp_surface.form	1		ει μη	the form moves to the kept row 'if'
+Jer 38:21	156	abp_surface.form	2	ει μη		'do not' loses its form
+Jer 41:5	157	keeps	16	1284	1284	one Greek word, one source tag: having [3being tornG1284; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @16 'being torn' (hand)
+Jer 41:5	157	words.strongs	15	1284		'having'
+Jer 41:5	157	words.strongs_base	15	G1284		'having'
+Jer 41:5	157	abp_surface.form	15	διερρηχότες		'having' loses its form
+Jer 42:5	158	keeps	11	3144	3144	one Greek word, one source tag: a [4witnessG3144; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @11 'witness' (hand)
+Jer 42:5	158	words.strongs	10	3144		'a'
+Jer 42:5	158	words.strongs_base	10	G3144		'a'
+Jer 42:5	158	abp_surface.form	10	μάρτυρα		'a' loses its form
+Jer 49:37	159	keeps	26	1883.4	1883.4	one Greek word, one source tag: I will send [2as successorG1883.4; rule 2 (prefixed verb: the root verb's piece); keeps the number: @26 'I will send' (hand)
+Jer 49:37	159	words.strongs	27	1883.4		'as successor'
+Jer 49:37	159	words.strongs_base	27	G1883		'as successor'
+Jer 49:37	159	abp_surface.form	27	επαποστελώ		'as successor' loses its form
+Jer 50:26	160	held	16			Let | not be (G3361); held: polarity B - the piece 'not be' is the English of the neighbouring Greek word <G1096>, whose tag is blank in the source
+Jer 51:25	161	keeps	21	2633.4	2633.4	one Greek word, one source tag: I will roll [3downwardsG2633.4; rule 2 (prefixed verb: the root verb's piece); keeps the number: @21 'I will roll' (hand)
+Jer 51:25	161	words.strongs	22	2633.4		'downwards'
+Jer 51:25	161	words.strongs_base	22	G2633		'downwards'
+Jer 51:25	161	abp_surface.form	22	κατακυλίω		'downwards' loses its form
+Eze 9:11	162	keeps	10	2224	2224	one Greek word, one source tag: having [3tied aroundG2224; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @10 'tied around' (hand)
+Eze 9:11	162	words.strongs	9	2224		'having'
+Eze 9:11	162	words.strongs_base	9	G2224		'having'
+Eze 9:11	162	abp_surface.form	9	εζωσμένος		'having' loses its form
+Eze 13:6	163	held	2			using | oracles (G3132); held: rule 3 keeps 'oracles', whose form μαντεύομενοι carries a misplaced accent; the right form μαντευόμενοι is on the piece that would lose it
+Eze 16:10	164	keeps	9	2224	2224	one Greek word, one source tag: I tied [2aroundG2224; rule 2b (simple verb + a manner / supplied-object piece: the verb); keeps the number: @9 'tied' (hand)
+Eze 16:10	164	words.strongs	10	2224		'around'
+Eze 16:10	164	words.strongs_base	10	G2224		'around'
+Eze 16:10	164	abp_surface.form	10	έζωσά		'around' loses its form
+Eze 16:33	165	keeps	5	4327.1	4327.1	one Greek word, one source tag: she gave [2in additionG4327.1; rule 2 (prefixed verb: the root verb's piece); keeps the number: @5 'she gave' (hand)
+Eze 16:33	165	words.strongs	6	4327.1		'in addition'
+Eze 16:33	165	words.strongs_base	6	G4327		'in addition'
+Eze 16:33	165	abp_surface.form	6	προσεδίδου		'in addition' loses its form
+Eze 16:34	166	keeps	20	4327.1	4327.1	one Greek word, one source tag: your giving [2in additionG4327.1; rule 2 (prefixed verb: the root verb's piece); keeps the number: @20 'your giving' (hand)
+Eze 16:34	166	words.strongs	21	4327.1		'in addition'
+Eze 16:34	166	words.strongs_base	21	G4327		'in addition'
+Eze 16:34	166	abp_surface.form	21	προσδιδόναι		'in addition' loses its form
+Eze 21:29	167	keeps	10	3132	3132	one Greek word, one source tag: your using [2oraclesG3132; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @10 'oracles' (hand)
+Eze 21:29	167	words.strongs	9	3132		'your using'
+Eze 21:29	167	words.strongs_base	9	G3132		'your using'
+Eze 21:29	167	abp_surface.form	9	μαντεύεσθαί		'your using' loses its form
+Eze 22:28	168	keeps	10	3132	3132	one Greek word, one source tag: using [2oraclesG3132; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @10 'oracles' (hand)
+Eze 22:28	168	words.strongs	9	3132		'using'
+Eze 22:28	168	words.strongs_base	9	G3132		'using'
+Eze 22:28	168	abp_surface.form	9	μαντευόμενοι		'using' loses its form
+Eze 23:15	169	keeps	1	2224	2224	one Greek word, one source tag: having [2tiedG2224; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @1 'tied' (hand)
+Eze 23:15	169	words.strongs	0	2224		'having'
+Eze 23:15	169	words.strongs_base	0	G2224		'having'
+Eze 23:15	169	abp_surface.form	0	εζωσμένους		'having' loses its form
+Eze 23:26	170	keeps	1	1562	1562	one Greek word, one source tag: they shall strip [2offG1562; rule 2 (prefixed verb: the root verb's piece); keeps the number: @1 'they shall strip' (hand)
+Eze 23:26	170	words.strongs	2	1562		'off'
+Eze 23:26	170	words.strongs_base	2	G1562		'off'
+Eze 23:26	170	abp_surface.form	2	εκδύσουσί		'off' loses its form
+Eze 23:40	171	keeps	21	4741.4	4741.4	one Greek word, one source tag: tinged [2with antimonyG4741.4; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @21 'with antimony' (hand)
+Eze 23:40	171	words.strongs	20	4741.4		'tinged'
+Eze 23:40	171	words.strongs_base	20	G4741		'tinged'
+Eze 23:40	171	abp_surface.form	20	εστιβίζου		'tinged' loses its form
+Eze 24:8	172	keeps	2	305	305	one Greek word, one source tag: to let [2ascendG305; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @2 'ascend' (hand)
+Eze 24:8	172	words.strongs	1	305		'to let'
+Eze 24:8	172	words.strongs_base	1	G305		'to let'
+Eze 24:8	172	abp_surface.form	1	αναβήναι		'to let' loses its form
+Eze 26:8	173	keeps	18	4016	4016	one Greek word, one source tag: he will put [2aroundG4016; rule 2 (prefixed verb: the root verb's piece); keeps the number: @18 'he will put' (hand)
+Eze 26:8	173	words.strongs	19	4016		'around'
+Eze 26:8	173	words.strongs_base	19	G4016		'around'
+Eze 26:8	173	abp_surface.form	18		περιβαλεί	the form moves to the kept row 'he will put'
+Eze 26:8	173	abp_surface.form	19	περιβαλεί		'around' loses its form
+Eze 27:7	174	keeps	10	4060	4060	one Greek word, one source tag: to put [2uponG4060; rule 2 (prefixed verb: the root verb's piece); keeps the number: @10 'to put' (hand)
+Eze 27:7	174	words.strongs	11	4060		'upon'
+Eze 27:7	174	words.strongs_base	11	G4060		'upon'
+Eze 27:7	174	abp_surface.form	11	περιθείναί		'upon' loses its form
+Eze 34:2	175	held	20			shall | graze (G3361); held: polarity B - the piece 'graze' is the English of the neighbouring Greek word <G1006>, whose tag is blank in the source
+Eze 41:15	176	keeps	31	128.3	128.3	one Greek word, one source tag: columned [2porchG128.3; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @31 'porch' (hand)
+Eze 41:15	176	words.strongs	30	128.3		'columned'
+Eze 41:15	176	words.strongs_base	30	G128		'columned'
+Eze 43:8	177	keeps	23	4912	4912	one Greek word, one source tag: holding me [3togetherG4912; rule 2 (prefixed verb: the root verb's piece); keeps the number: @23 'holding me' (hand)
+Eze 43:8	177	words.strongs	24	4912		'together'
+Eze 43:8	177	words.strongs_base	24	G4912		'together'
+Eze 43:8	177	abp_surface.form	23		συνεχόμενον	the form moves to the kept row 'holding me'
+Eze 43:8	177	abp_surface.form	24	συνεχόμενον		'together' loses its form
+Dan 2:32	178	keeps	5	5553	5553	one Greek word, one source tag: was of [2goldG5553; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @5 'gold' (auto)
+Dan 2:32	178	words.strongs	4	5553		'was of'
+Dan 2:32	178	words.strongs_base	4	G5553		'was of'
+Dan 2:32	178	abp_surface.form	4	χρυσίου		'was of' loses its form
+Dan 11:18	179	keeps	13	2664	2664	one Greek word, one source tag: he will cause [2to ceaseG2664; rule 2 (prefixed verb: the root verb's piece); keeps the number: @13 'to cease' (hand)
+Dan 11:18	179	words.strongs	12	2664		'he will cause'
+Dan 11:18	179	words.strongs_base	12	G2664		'he will cause'
+Dan 11:18	179	abp_surface.form	12	καταπαύσει		'he will cause' loses its form
+Dan 11:44	180	keeps	17	332	332	one Greek word, one source tag: to devote [2to consumptionG332; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @17 'to devote' (hand)
+Dan 11:44	180	words.strongs	18	332		'to consumption'
+Dan 11:44	180	words.strongs_base	18	G332		'to consumption'
+Dan 11:44	180	abp_surface.form	18	αναθεματίσαι		'to consumption' loses its form
+Hos 10:13	181	keeps	2	3902.1	3902.1	one Greek word, one source tag: you pass over [2in silenceG3902.1; rule 2 (prefixed verb: the root verb's piece); keeps the number: @2 'in silence' (hand)
+Hos 10:13	181	words.strongs	1	3902.1		'you pass over'
+Hos 10:13	181	words.strongs_base	1	G3902		'you pass over'
+Hos 10:13	181	abp_surface.form	1	παρεσιωπήσατε		'you pass over' loses its form
+Amo 2:12	182	keeps	3	4222	4222	one Greek word, one source tag: gave [2to drinkG4222; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @3 'to drink' (hand)
+Amo 2:12	182	words.strongs	2	4222		'gave'
+Amo 2:12	182	words.strongs_base	2	G4222		'gave'
+Amo 2:12	182	abp_surface.form	2	εποτίζετε		'gave' loses its form
+Amo 3:4	183	keeps	9	2192	2192	one Greek word, one source tag: 2having], no.G2192; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @9 'having' (auto)
+Amo 3:4	183	words.strongs	10	2192		', no.'
+Amo 3:4	183	words.strongs_base	10	G2192		', no.'
+Amo 3:4	183	abp_surface.form	10	εχων		', no.' loses its form
+Amo 5:11	184	keeps	4	2628.1	2628.1	one Greek word, one source tag: they struck [2with their fistG2628.1; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @4 'with their fist' (hand)
+Amo 5:11	184	words.strongs	3	2628.1		'they struck'
+Amo 5:11	184	words.strongs_base	3	G2628		'they struck'
+Amo 5:11	184	abp_surface.form	3	κατεκονδύλιζεν		'they struck' loses its form
+Mic 7:1	185	keeps	16	1009	1009	one Greek word, one source tag: a cluster of [2grapesG1009; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @16 'grapes' (hand)
+Mic 7:1	185	words.strongs	15	1009		'a cluster of'
+Mic 7:1	185	words.strongs_base	15	G1009		'a cluster of'
+Mic 7:1	185	abp_surface.form	15	βότρυος		'a cluster of' loses its form
+Hab 2:9	186	keeps	4	4124	4124	one Greek word, one source tag: in a desire for [2wealthG4124; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @4 'wealth' (hand)
+Hab 2:9	186	words.strongs	3	4124		'in a desire for'
+Hab 2:9	186	words.strongs_base	3	G4124		'in a desire for'
+Hab 2:9	186	abp_surface.form	3	πλεονεξίαν		'in a desire for' loses its form
+Hab 3:12	187	keeps	3	3642.1	3642.1	one Greek word, one source tag: you shall make [3fewG3642.1; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @3 'few' (hand)
+Hab 3:12	187	words.strongs	2	3642.1		'you shall make'
+Hab 3:12	187	words.strongs_base	2	G3642		'you shall make'
+Hab 3:12	187	abp_surface.form	2	ολιγώσεις		'you shall make' loses its form
+Hag 2:10	188	keeps	8	2094	2094	one Greek word, one source tag: in the [2yearG2094; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @8 'year' (hand)
+Hag 2:10	188	words.strongs	7	2094		'in the'
+Hag 2:10	188	words.strongs_base	7	G2094		'in the'
+Hag 2:10	188	abp_surface.form	7	έτει		'in the' loses its form
+Zec 3:5	189	keeps	23	4016	4016	one Greek word, one source tag: they put [2aroundG4016; rule 2 (prefixed verb: the root verb's piece); keeps the number: @23 'they put' (hand)
+Zec 3:5	189	words.strongs	24	4016		'around'
+Zec 3:5	189	words.strongs_base	24	G4016		'around'
+Zec 3:5	189	abp_surface.form	24	περιέβαλον		'around' loses its form
+Mal 1:6	190	keeps	36	5336.3	5336.3	one Greek word, one source tag: treating [2as worthlessG5336.3; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @36 'as worthless' (hand)
+Mal 1:6	190	words.strongs	35	5336.3		'treating'
+Mal 1:6	190	words.strongs_base	35	G5336		'treating'
+Mal 1:6	190	abp_surface.form	35	φαυλίζοντες		'treating' loses its form
+Mal 3:15	191	keeps	4	3106	3106	one Greek word, one source tag: declare [2blessedG3106; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @4 'blessed' (hand)
+Mal 3:15	191	words.strongs	3	3106		'declare'
+Mal 3:15	191	words.strongs_base	3	G3106		'declare'
+Mal 3:15	191	abp_surface.form	3	μακαρίζομεν		'declare' loses its form
+Mat 15:28	192	held	9			is | of your's (G1473); held: a G1473 line (DESIGN 9.292 (3)); the pronoun retag already gave the pieces different numbers
+Mat 19:15	193	keeps	1	2007	2007	one Greek word, one source tag: having placed [3uponG2007; rule 2 (prefixed verb: the root verb's piece); keeps the number: @1 'having placed' (hand)
+Mat 19:15	193	words.strongs	2	2007		'upon'
+Mat 19:15	193	words.strongs_base	2	G2007		'upon'
+Mat 19:15	193	abp_surface.form	2	επιθείς		'upon' loses its form
+Mat 25:21	194	keeps	8	1401	1401	one Greek word, one source tag: O [4servantG1401; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @8 'manservant' (hand)
+Mat 25:21	194	words.strongs	7	1401		'O'
+Mat 25:21	194	words.strongs_base	7	G1401		'O'
+Mat 25:21	194	abp_surface.form	7	δούλε		'O' loses its form
+Mat 25:23	195	keeps	7	1401	1401	one Greek word, one source tag: O [4servantG1401; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @7 'manservant' (hand)
+Mat 25:23	195	words.strongs	6	1401		'O'
+Mat 25:23	195	words.strongs_base	6	G1401		'O'
+Mat 25:23	195	abp_surface.form	6	δούλε		'O' loses its form
+Mat 27:31	196	keeps	4	1562	1562	one Greek word, one source tag: they took [3offG1562; rule 2 (prefixed verb: the root verb's piece); keeps the number: @4 'they took' (hand)
+Mat 27:31	196	words.strongs	5	1562		'off'
+Mat 27:31	196	words.strongs_base	5	G1562		'off'
+Mat 27:31	196	abp_surface.form	5	εξέδυσαν		'off' loses its form
+Mar 6:5	197	keeps	10	2007	2007	one Greek word, one source tag: having placed [3uponG2007; rule 2 (prefixed verb: the root verb's piece); keeps the number: @10 'having placed' (hand)
+Mar 6:5	197	words.strongs	11	2007		'upon'
+Mar 6:5	197	words.strongs_base	11	G2007		'upon'
+Mar 6:5	197	abp_surface.form	11	επιθείς		'upon' loses its form
+Mar 7:15	198	keeps	21	2840	2840	one Greek word, one source tag: making [3uncleanG2840; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @21 'unclean' (hand)
+Mar 7:15	198	words.strongs	20	2840		'making'
+Mar 7:15	198	words.strongs_base	20	G2840		'making'
+Mar 7:15	198	abp_surface.form	20	κοινούντα		'making' loses its form
+Mar 8:7	199	keeps	7	3908	3908	one Greek word, one source tag: to place [2nearG3908; rule 2 (prefixed verb: the root verb's piece); keeps the number: @7 'to place' (hand)
+Mar 8:7	199	words.strongs	8	3908		'near'
+Mar 8:7	199	words.strongs_base	8	G3908		'near'
+Mar 8:7	199	abp_surface.form	8	παραθείναι		'near' loses its form
+Mar 15:20	200	keeps	4	1562	1562	one Greek word, one source tag: they took [3offG1562; rule 2 (prefixed verb: the root verb's piece); keeps the number: @4 'they took' (hand)
+Mar 15:20	200	words.strongs	5	1562		'off'
+Mar 15:20	200	words.strongs_base	5	G1562		'off'
+Mar 15:20	200	abp_surface.form	5	εξέδυσαν		'off' loses its form
+Luk 9:15	201	keeps	4	347	347	one Greek word, one source tag: they laid them [2down togetherG347; rule 2 (prefixed verb: the root verb's piece); keeps the number: @4 'laid them' (hand)
+Luk 9:15	201	words.strongs	5	347		'down together'
+Luk 9:15	201	words.strongs_base	5	G347		'down together'
+Luk 9:15	201	abp_surface.form	5	ανέκλιναν		'down together' loses its form
+Luk 11:11	202	held	22			to him | , no. (G1473); held: a G1473 line (DESIGN 9.292 (3)); the pronoun retag already gave the pieces different numbers
+Luk 13:13	203	keeps	1	2007	2007	one Greek word, one source tag: he placed [2uponG2007; rule 2 (prefixed verb: the root verb's piece); keeps the number: @1 'he placed' (hand)
+Luk 13:13	203	words.strongs	2	2007		'upon'
+Luk 13:13	203	words.strongs_base	2	G2007		'upon'
+Luk 13:13	203	abp_surface.form	2	έπεθηκεν		'upon' loses its form
+Luk 17:2	204	keeps	18	4624	4624	one Greek word, one source tag: he should cause [3to stumbleG4624; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @18 'to stumble' (hand)
+Luk 17:2	204	words.strongs	17	4624		'he should cause'
+Luk 17:2	204	words.strongs_base	17	G4624		'he should cause'
+Luk 17:2	204	abp_surface.form	17	σκανδαλίση		'he should cause' loses its form
+Luk 22:60	205	keeps	12	2089	2089	one Greek word, one source tag: while [2stillG2089; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @12 'still' (hand)
+Luk 22:60	205	words.strongs	11	2089		'while'
+Luk 22:60	205	words.strongs_base	11	G2089		'while'
+Joh 12:3	206	keeps	6	3464	3464	one Greek word, one source tag: of [2perfumedG3464; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @6 'perfumed' (hand)
+Joh 12:3	206	words.strongs	5	3464		'of'
+Joh 12:3	206	words.strongs_base	5	G3464		'of'
+Joh 12:3	206	abp_surface.form	5	μύρου		'of' loses its form
+Joh 18:30	207	keeps	4	1508	1508	one Greek word, one source tag: If [3notG1508; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @4 'If' (auto)
+Joh 18:30	207	words.strongs	5	1508		'not'
+Joh 18:30	207	words.strongs_base	5	G1508		'not'
+Joh 18:30	207	abp_surface.form	4		ει μη	the form moves to the kept row 'If'
+Joh 18:30	207	abp_surface.form	5	ει μη		'not' loses its form
+Act 9:34	208	keeps	13	4766	4766	one Greek word, one source tag: make [2bedG4766; rule 2b (simple verb + a manner / supplied-object piece: the verb); keeps the number: @13 'make' (hand)
+Act 9:34	208	words.strongs	14	4766		'bed'
+Act 9:34	208	words.strongs_base	14	G4766		'bed'
+Act 9:34	208	abp_surface.form	14	στρώσον		'bed' loses its form
+Act 13:19	209	keeps	8	2624	2624	one Greek word, one source tag: he divided [3by lotG2624; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @8 'by lot' (hand)
+Act 13:19	209	words.strongs	7	2624		'he divided'
+Act 13:19	209	words.strongs_base	7	G2624		'he divided'
+Act 13:19	209	abp_surface.form	7	κατεκληροδότησεν		'he divided' loses its form
+Act 21:28	210	keeps	32	2840	2840	one Greek word, one source tag: makes [4uncleanG2840; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @32 'unclean' (hand)
+Act 21:28	210	words.strongs	31	2840		'makes'
+Act 21:28	210	words.strongs_base	31	G2840		'makes'
+Act 21:28	210	abp_surface.form	31	κεκοίνωκε		'makes' loses its form
+Act 23:14	211	keeps	12	3367	3367	one Greek word, one source tag: to not [2one thingG3367; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @12 'one thing' (hand)
+Act 23:14	211	words.strongs	11	3367		'to not'
+Act 23:14	211	words.strongs_base	11	G3367		'to not'
+Act 23:14	211	abp_surface.form	11	μηδενός		'to not' loses its form
+Act 23:25	212	keeps	1	1125	1125	one Greek word, one source tag: having [2writtenG1125; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @1 'written' (hand)
+Act 23:25	212	words.strongs	0	1125		'having'
+Act 23:25	212	words.strongs_base	0	G1125		'having'
+Act 23:25	212	abp_surface.form	0	γράψας		'having' loses its form
+Act 27:41	213	keeps	5	2027	2027	one Greek word, one source tag: they ran [3agroundG2027; rule 2 (prefixed verb: the root verb's piece); keeps the number: @5 'they ran' (hand)
+Act 27:41	213	words.strongs	6	2027		'aground'
+Act 27:41	213	words.strongs_base	6	G2027		'aground'
+Act 27:41	213	abp_surface.form	6	επώκειλαν		'aground' loses its form
+Act 28:2	214	keeps	12	4355	4355	one Greek word, one source tag: they took [3unto themselvesG4355; rule 2 (prefixed verb: the root verb's piece); keeps the number: @12 'they took' (hand)
+Act 28:2	214	words.strongs	13	4355		'unto themselves'
+Act 28:2	214	words.strongs_base	13	G4355		'unto themselves'
+Act 28:2	214	abp_surface.form	13	προσελάβοντο		'unto themselves' loses its form
+Act 28:25	215	keeps	7	2036	2036	one Greek word, one source tag: at [2having spokenG2036; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @7 'having spoken' (hand)
+Act 28:25	215	words.strongs	6	2036		'at'
+Act 28:25	215	words.strongs_base	6	G2036		'at'
+Act 28:25	215	abp_surface.form	6	ειπόντος		'at' loses its form
+Rom 3:4	216	held	2			let | be (G1096); held: the same number's blank word sits just before (May it not be. <G1096>); the two pieces print different Greek (γένοιτο / γινέσθω)
+Rom 4:17	217	keeps	14	2227	2227	one Greek word, one source tag: restoring [3to lifeG2227; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @14 'to life' (hand)
+Rom 4:17	217	words.strongs	13	2227		'restoring'
+Rom 4:17	217	words.strongs_base	13	G2227		'restoring'
+Rom 4:17	217	abp_surface.form	13	ζωοποιούντος		'restoring' loses its form
+1Co 7:35	218	held	11			I should put | you (G1473); held: a G1473 line (DESIGN 9.292 (3)); the pronoun retag already gave the pieces different numbers
+1Co 8:13	219	keeps	4	4624	4624	one Greek word, one source tag: causes [2to stumbleG4624; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @4 'to stumble' (hand)
+1Co 8:13	219	words.strongs	3	4624		'causes'
+1Co 8:13	219	words.strongs_base	3	G4624		'causes'
+1Co 8:13	219	abp_surface.form	3	σκανδαλίζει		'causes' loses its form
+1Co 10:22	220	keeps	2	3863	3863	one Greek word, one source tag: do we provoke [3to jealousyG3863; rule 2 (prefixed verb: the root verb's piece); keeps the number: @2 'to jealousy' (hand)
+1Co 10:22	220	words.strongs	1	3863		'do we provoke'
+1Co 10:22	220	words.strongs_base	1	G3863		'do we provoke'
+1Co 10:22	220	abp_surface.form	1	παραζηλούμεν		'do we provoke' loses its form
+2Co 5:12	221	held	0			For | not (G3756); held: polarity B - the piece 'For' is the English of the neighbouring Greek word <G1063>, whose tag is blank in the source
+Gal 2:20	222	held	11			but that | which (G3739); held: polarity B - the piece 'but that' is the English of the neighbouring Greek word <G1161>, whose tag is blank in the source
+Php 3:21	223	keeps	2	3345	3345	one Greek word, one source tag: will change [3appearanceG3345; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @2 'appearance' (hand)
+Php 3:21	223	words.strongs	1	3345		'will change'
+Php 3:21	223	words.strongs_base	1	G3345		'will change'
+Php 3:21	223	abp_surface.form	1	μετασχηματίσει		'will change' loses its form
+2Th 2:8	224	keeps	16	2673	2673	one Greek word, one source tag: shall render [4uselessG2673; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @16 'useless' (hand)
+2Th 2:8	224	words.strongs	15	2673		'shall render'
+2Th 2:8	224	words.strongs_base	15	G2673		'shall render'
+2Th 2:8	224	abp_surface.form	15	καταργήσει		'shall render' loses its form
+1Ti 6:1	225	keeps	0	3745	3745	one Greek word, one source tag: As many [2asG3745; rule 4n (rule 4's head-word test on a noun / particle); keeps the number: @0 'As many' (hand)
+1Ti 6:1	225	words.strongs	1	3745		'as'
+1Ti 6:1	225	words.strongs_base	1	G3745		'as'
+1Ti 6:1	225	abp_surface.form	1	όσοι		'as' loses its form
+Heb 7:11	226	keeps	19	2596	2596	one Greek word, one source tag: was there [4according toG2596; rule 1 (helper, connective or translator-added piece dropped); keeps the number: @19 'according to' (hand)
+Heb 7:11	226	words.strongs	18	2596		'was there'
+Heb 7:11	226	words.strongs_base	18	G2596		'was there'
+Heb 8:13	227	keeps	5	3822	3822	one Greek word, one source tag: he has made [3oldG3822; rule 3 (verb built on a noun / adjective: the stem's piece); keeps the number: @5 'old' (hand)
+Heb 8:13	227	words.strongs	4	3822		'he has made'
+Heb 8:13	227	words.strongs_base	4	G3822		'he has made'
+Heb 8:13	227	abp_surface.form	4	πεπαλαίωκε		'he has made' loses its form
+Heb 13:11	228	held	0			For those | whose (G3739); held: polarity B - the piece 'For those' is the English of the neighbouring Greek word <G1063>, whose tag is blank in the source
+1Pe 2:22	229	keeps	6	2147	2147	one Greek word, one source tag: was there [2foundG2147; rule 4 (one verb over two pieces: the build's head word of the joined English); keeps the number: @6 'found' (hand)
+1Pe 2:22	229	words.strongs	5	2147		'was there'
+1Pe 2:22	229	words.strongs_base	5	G2147		'was there'
+1Pe 2:22	229	abp_surface.form	5	ευρέθη		'was there' loses its form
+2Pe 2:18	230	held	0			For | pompous (G5246); held: polarity B - the piece 'For' is the English of the neighbouring Greek word <G1063>, whose tag is blank in the source
