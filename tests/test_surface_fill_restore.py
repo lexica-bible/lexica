@@ -387,8 +387,9 @@ class Restore(Base):
 class AfterCount(unittest.TestCase):
     """DESIGN 9.120 F1: with no lists the computed after-count is the 10/25 figure 395,003 on the
     10/25 shapes (3,873 inserts + 538 updates laid on 391,130). Since the 9c re-pin (DESIGN 9.133)
-    the DEFAULT base was the upgraded chain's 391,141; since the 11/28 re-pin (DESIGN 9.284-9.289) the default
-    base is 391,142 and the after-count 391,142 + 3,412 - 1 remove = 394,553 (was 391,141 + 3,878 - 1 = 395,018)."""
+    the DEFAULT base was the upgraded chain's 391,141; since the 11/29 re-pin (DESIGN 9.294-9.297) the default
+    base is 391,147 and the after-count 391,147 + 3,236 - 1 remove = 394,382 (was 391,142 + 3,412 - 1 = 394,553,
+    before that 391,141 + 3,878 - 1 = 395,018)."""
     def test_no_lists_reproduces_395003(self):
         res = ([dict(reason=0, row=dict(action="insert"))] * 3873
                + [dict(reason=0, row=dict(action="update"))] * 538)
@@ -396,21 +397,21 @@ class AfterCount(unittest.TestCase):
         res[0] = dict(reason=6, row=dict(action="insert"))                 # an unwritten slot
         self.assertEqual(rs.after_count(391141, res), 395013)
 
-    def test_defaults_are_the_1128_pins(self):
-        # DESIGN 9.284-9.289: the split double rows re-freeze (was the 11/26 pins: 391,141 / 395,018 / 4,418 / 3cc35e7d…)
+    def test_defaults_are_the_1129_pins(self):
+        # DESIGN 9.294-9.297: the not-detected words re-freeze (was the 11/28 pins: 391,142 / 394,553 / 3,952 / a0777ea9…)
         res = ([dict(reason=0, row=dict(action="insert"))] * rs.N_INSERT
                + [dict(reason=0, row=dict(action="update"))] * rs.N_UPDATE
                + [dict(reason=0, row=dict(action="remove"))] * rs.N_REMOVE)
-        self.assertEqual((rs.ROWS_BASE, rs.ROWS_AFTER, rs.N_ROWS), (391142, 394553, 3952))
-        self.assertEqual((rs.N_INSERT, rs.N_UPDATE, rs.N_REMOVE), (3412, 539, 1))
+        self.assertEqual((rs.ROWS_BASE, rs.ROWS_AFTER, rs.N_ROWS), (391147, 394382, 3778))
+        self.assertEqual((rs.N_INSERT, rs.N_UPDATE, rs.N_REMOVE), (3236, 541, 1))
         self.assertEqual(len(res), rs.N_ROWS)
         self.assertEqual(rs.after_count(rs.ROWS_BASE, res), rs.ROWS_AFTER)
         self.assertEqual(rs.SNAPSHOT_SHA256,
-                         "a0777ea9a85fe0b6b5b28a40edd012af1cbe753d650c869899cb9283baf142f0")
+                         "9a890abb13e90effe69e9d1f361c5bca55821b08407b166ec979d8016b927ace")
         self.assertEqual(rs.REPORT_SHA256,
-                         "a15bd77e3d1481fb40cc68a2fb4cc9e1ae6ee67511b21ed533f14d5148e12d2f")
+                         "2bc1737019d77de172946a5932106be2bee80d506c22944542ae394ecd2ecf34")
         self.assertEqual(rs.AMEND_SHA256,
-                         "98bfb3508555c664a560cb085c70dab91508df30313f4c8c6c4e37c4ed247b41")
+                         "529014683dc7391c32fd8552f6fce0d14013b857e8c457e7dcf32ffd19e87858")
 
 
 class PinnedFiles(unittest.TestCase):
@@ -427,17 +428,17 @@ class PinnedFiles(unittest.TestCase):
             self.assertEqual(f.read().split()[0], pin)
 
     def test_snapshot_file_is_the_pin(self):
-        self.check("abp_surface_fill_20261127.tsv", rs.SNAPSHOT_SHA256)
+        self.check("abp_surface_fill_20261129.tsv", rs.SNAPSHOT_SHA256)
 
     def test_amendment_file_is_the_pin(self):
         # tracked in git (tests/fixtures/surface_amend), so this always runs
-        p = os.path.join(os.path.dirname(self.FIX), "surface_amend", "abp_surface_amend_split_20261127.tsv")
+        p = os.path.join(os.path.dirname(self.FIX), "surface_amend", "abp_surface_amend_split_20261129.tsv")
         self.assertEqual(digest(p), rs.AMEND_SHA256)
         with open(p + ".sha256", encoding="utf-8") as f:
             self.assertEqual(f.read().split()[0], rs.AMEND_SHA256)
 
     def test_report_file_is_the_pin(self):
-        self.check("restore_report_20261127.tsv", rs.REPORT_SHA256)
+        self.check("restore_report_20261129.tsv", rs.REPORT_SHA256)
 
 
 class ListsBase(Base):

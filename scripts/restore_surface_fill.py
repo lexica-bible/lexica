@@ -28,13 +28,13 @@ Per slot (JP rulings 2026-10-25; THE key rules are dryrun_rekey_fill.key2_at / k
     Lexicon-backed class: number + form agree (apply's own rule)         (else reason 5)
 Reasons (closed list, charter §2b): 1 no slot · 2 ambiguous · 3 update precondition · 4 insert
 target filled · 5 number + form disagree · 6 key 1 none / several without key 2's slot · 7 key
-conflict. Placed + unplaced = 3,952 (the pinned snapshot since 2026-11-28; was 4,418, before that 4,411).
+conflict. Placed + unplaced = 3,778 (the pinned snapshot since 2026-11-29; was 3,952, 4,418, before that 4,411).
 
 Gates (STOP before any write):
-  S    snapshot = 3,952 rows (3,412 insert + 539 update + 1 remove; was 4,418 = 3,878 + 539 + 1), distinct
+  S    snapshot = 3,778 rows (3,236 insert + 541 update + 1 remove; was 3,952 = 3,412 + 539 + 1), distinct
        slots, checksum matches
   V    every snapshot verse_id names the same book/chapter/verse in <db>
-  G1a  the builder chain's table = --base rows exactly (default 391,142 since 2026-11-28, was 391,141, before that 391,130;
+  G1a  the builder chain's table = --base rows exactly (default 391,147 since 2026-11-29, was 391,142, 391,141, before that 391,130;
        the base the fill is laid on)
   G1b  (--prefill given) builder table = the pre-fill copy row for row (same-code rebuild only)
   G2   every slot placed (unplaced = 0) — or, with the declared lists (DESIGN 9.120), every slot
@@ -43,7 +43,7 @@ Gates (STOP before any write):
        leave-listed (unplaced with exactly its listed reason); any slot that does not resolve
        as listed, or a listed slot not in the snapshot, STOPs
   G1   after the writes, before COMMIT: abp_surface = base + the inserts written - the removes written
-       (394,553 with the defaults since 2026-11-28; was 395,018, 395,014, before that 395,003); the written rows (placed + key-2-listed; never leave-listed) = snapshot
+       (394,382 with the defaults since 2026-11-29; was 394,553, 395,018, 395,014, before that 395,003); the written rows (placed + key-2-listed; never leave-listed) = snapshot
        form + romanize(form, lemma of the NEW slot); every other row unchanged; new rows =
        exactly the insert slots; rows gone = exactly the remove slots (DESIGN 9.269)
   T    after COMMIT: build_abp_translit.py's rule would change 0 rows; quick_check ok
@@ -52,7 +52,7 @@ RESTORED (no write, exit 0); any other table count is a G1a STOP; a mix of resto
 not-restored slots fails.
 
   PYTHONIOENCODING=utf-8 python3 scripts/restore_surface_fill.py ~/rekey/built3.db \\
-      --snapshot tests/fixtures/rebuild_trap/abp_surface_fill_20261127.tsv \\
+      --snapshot tests/fixtures/rebuild_trap/abp_surface_fill_20261129.tsv \\
       --lexicon abp_helps/analytical_lexicon.tsv --prefill <the pre-fill copy, rebuild-words 9a> \\
       --report ~/rekey/restore_dry.tsv            # add --apply to write (copies only)
 """
@@ -68,15 +68,25 @@ sys.path.insert(0, HERE)
 import dryrun_rekey_fill as dr                     # noqa: E402  the key rules + the live gate
 import snapshot_surface_fill as snap               # noqa: E402  the file format
 
-ROWS_BASE, ROWS_AFTER = 391142, 394553       # defaults: --base, and base + every insert written - every remove
-N_ROWS, N_INSERT, N_UPDATE = 3952, 3412, 539
+ROWS_BASE, ROWS_AFTER = 391147, 394382       # defaults: --base, and base + every insert written - every remove
+N_ROWS, N_INSERT, N_UPDATE = 3778, 3236, 541
 N_REMOVE = 1                                 # DESIGN 9.269: a snapshot row may be a `remove` (Zec 3:5 @0)
-# DESIGN 9.284-9.286: the fill-amendment file the pinned freeze was laid over (snapshot_surface_fill.py
-# --amend): tests/fixtures/surface_amend/abp_surface_amend_split_20261127.tsv (+ .sha256), 2 rows (1Ki 22:45 @16,
-# Luk 11:11 @22); once set, every --check must name it. None = the pinned snapshot needs none.
-# Was (DESIGN 9.269 / 9.272) abp_surface_amend_20261126.tsv acf93423…a7cd8, 10 rows, laid over the 11/15 report.
-AMEND_SHA256 = "98bfb3508555c664a560cb085c70dab91508df30313f4c8c6c4e37c4ed247b41"
-# RE-PINNED 2026-11-28 (the split double rows lane, DESIGN 9.280-9.289) to the re-freeze proven on a whole-file copy
+# DESIGN 9.295-9.297: the fill-amendment file the pinned freeze was laid over (snapshot_surface_fill.py
+# --amend): tests/fixtures/surface_amend/abp_surface_amend_split_20261129.tsv (+ .sha256), 2 rows (Exo 8:2 @0,
+# Amo 3:4 @9); once set, every --check must name it. None = the pinned snapshot needs none.
+# Was (DESIGN 9.284-9.286) abp_surface_amend_split_20261127.tsv 98bfb350…7b41, 2 rows (1Ki 22:45 @16, Luk 11:11 @22),
+# now inside the 11/27 and 11/29 frozen files; before that (DESIGN 9.269 / 9.272) abp_surface_amend_20261126.tsv
+# acf93423…a7cd8, 10 rows.
+AMEND_SHA256 = "529014683dc7391c32fd8552f6fce0d14013b857e8c457e7dcf32ffd19e87858"
+# RE-PINNED 2026-11-29 (the not-detected split words, DESIGN 9.292-9.297) to the re-freeze proven on a whole-file
+# copy written by apply_split_doubles_20261128.py: tests/fixtures/rebuild_trap/abp_surface_fill_20261129.tsv — 3,778
+# rows (3,236 insert + 541 update + 1 remove), 390,488 bytes; made by block_nd_refreeze.sh
+# (~/edition_upgrade_runs/nd_refreeze_20261129, 11/29 16:13Z) with --prefill the copy's new builder table (the
+# standing pre-fill table ~/abp_surface_prefill_20261129.db, 391,147 rows) --from-restore the copy-proof's dry-run
+# report --amend the 2-row file. On that copy it restored with 0 unplaced and gave back the written table at every
+# slot (DESIGN 9.296-9.297); live was written 11/29 17:25Z. 391,147 + 3,236 - 1 = 394,382.
+# Was (2026-11-28, the split double rows lane, DESIGN 9.280-9.289) abp_surface_fill_20261127.tsv
+# a0777ea9a85fe0b6b5b28a40edd012af1cbe753d650c869899cb9283baf142f0, base 391,142, after 394,553: the re-freeze proven on a whole-file copy
 # written by apply_split_doubles_20261126.py: tests/fixtures/rebuild_trap/abp_surface_fill_20261127.tsv — 3,952 rows
 # (3,412 insert + 539 update + 1 remove), 408,875 bytes; made by block_split_refreeze.sh
 # (~/edition_upgrade_runs/split_refreeze_20261127, 11/26 20:58Z) with --prefill the copy's new builder table (the
@@ -100,13 +110,14 @@ AMEND_SHA256 = "98bfb3508555c664a560cb085c70dab91508df30313f4c8c6c4e37c4ed247b41
 # the swapped live (charter §7).
 # The 11/15 pin was abp_surface_fill_20261115.tsv d025cc086cd7f325bafe3c89655c778f8cdc57f67ba127061a3edfd2192472ff;
 # that file stays until the 11/26 step-1a check is ruled (DESIGN 9.272 (5)).
-SNAPSHOT_SHA256 = "a0777ea9a85fe0b6b5b28a40edd012af1cbe753d650c869899cb9283baf142f0"
+SNAPSHOT_SHA256 = "9a890abb13e90effe69e9d1f361c5bca55821b08407b166ec979d8016b927ace"
 # R1 (DESIGN 9.121 / 9.133): the restore report the new freeze was made from — the third pinned
 # input of `snapshot_surface_fill.py --check --from-restore` (beside the snapshot pin above and the
-# pre-fill table). Since 2026-11-28 (DESIGN 9.284-9.289): the split copy-proof's dry-run report
-# (~/edition_upgrade_runs/split_proof_20261127/restore_dry.tsv), kept beside the snapshot as
-# restore_report_20261127.tsv (+ .sha256), 4,419 lines. Was restore_report_20261115.tsv e154d8d4…748a (4,412 lines).
-REPORT_SHA256 = "a15bd77e3d1481fb40cc68a2fb4cc9e1ae6ee67511b21ed533f14d5148e12d2f"
+# pre-fill table). Since 2026-11-29 (DESIGN 9.294-9.297): the not-detected copy-proof's dry-run report
+# (~/edition_upgrade_runs/nd_proof_20261129/restore_dry.tsv), kept beside the snapshot as
+# restore_report_20261129.tsv (+ .sha256), 3,953 lines. Was restore_report_20261127.tsv a15bd77e…2d2f (4,419 lines),
+# before that restore_report_20261115.tsv e154d8d4…748a (4,412 lines).
+REPORT_SHA256 = "2bc1737019d77de172946a5932106be2bee80d506c22944542ae394ecd2ecf34"
 
 REASONS = {1: "no slot (key 2 found none)", 2: "ambiguous",
            3: "update precondition (builder form != recorded old form)",

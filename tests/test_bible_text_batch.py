@@ -206,7 +206,7 @@ class Batch(unittest.TestCase):
 
     def test_cert_reads_at_403_and_puts_the_pin_back(self):
         import cert_invariants as C
-        pin = C.PINS["abp_corrections_active"]     # 403 after this batch (DESIGN 9.251); 406 since Exo 2:11 (9.268); 1,430 since the split doubles (9.289)
+        pin = C.PINS["abp_corrections_active"]     # 403 after this batch (DESIGN 9.251); 406 since Exo 2:11 (9.268); 1,430 since the split doubles (9.289); 1,826 since the not-detected words (9.297)
         with mock.patch.dict(C.PINS, {"abp_corrections_active": B.ACTIVE_BEFORE}):
             seen = []
             with mock.patch.object(C, "run_suite", lambda db: seen.append(C.PINS["abp_corrections_active"]) or 0):
@@ -217,7 +217,7 @@ class Batch(unittest.TestCase):
                 with self.assertRaises(B.Stop):
                     B.run_cert(self.db)
             self.assertEqual(C.PINS["abp_corrections_active"], B.ACTIVE_BEFORE)
-        import apply_split_doubles_20261126 as S    # since 11/28 (DESIGN 9.289): 406 + 1,024 = 1,430
+        import apply_split_doubles_20261128 as S    # since 11/29 (DESIGN 9.297): 1,430 + 396 = 1,826
         self.assertEqual(pin, S.ACTIVE_BEFORE + 2 * S.ROWS_N)       # the latest write that moved the pin
 
     def _audit_db(self, name, control=True, lsj=True):
