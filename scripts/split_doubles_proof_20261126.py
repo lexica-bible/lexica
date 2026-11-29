@@ -13,6 +13,8 @@ calls on a WHOLE-FILE COPY of live. Neither ever writes the database it reads.
         spelling differs, counted INSIDE the 485 verses the split double rows plan touches and OUTSIDE them.
         Verse ids and each differing slot's word come from --verses (the copy). Writes every slot that is not
         the same to --out (TSV). All three databases are opened read-only; --out must not exist.
+        --plan 20261128 counts inside the not-detected words' plan instead (apply_split_doubles_20261128.py,
+        DESIGN 9.292-9.293); left out, the 506's plan, as before.
 
   restore --sha <sha256> --counts rows,inserts,updates,removes --base N -- <restore_surface_fill.py arguments>
         (DESIGN 9.284) Run restore_surface_fill.py's own main() on a NEW frozen file before its pins move: its
@@ -91,13 +93,18 @@ def save(src, out):
         raise Stop("the saved table does not read back the same")
 
 
-def compare(new, old, verses, out):
+PLANS = {"20261126": "apply_split_doubles_20261126", "20261128": "apply_split_doubles_20261128"}
+
+
+def compare(new, old, verses, out, plan_name="20261126"):
     out = _not_live(out)
     if out.exists():
         raise Stop(f"{out} already exists")
-    plan = A.load_plan()
+    import importlib
+    prog = importlib.import_module(PLANS[plan_name])
+    plan = prog.load_plan()
     v = _ro(verses)
-    vid = A.verse_ids(v, plan)
+    vid = prog.verse_ids(v, plan)
     inside = set(vid.values())
     ref = {i: f"{b} {c}:{s}" for i, b, c, s in v.execute("SELECT id, book, chapter, verse FROM verses")}
     n, o = _ro(new), _ro(old)
@@ -122,7 +129,7 @@ def compare(new, old, verses, out):
             cells += [*(x or ("", "")), *(y or ("", ""))]
             f.write("\t".join("" if c is None else str(c) for c in cells) + "\n")
     v.close()
-    print(f"new {len(a):,} rows / old {len(b):,} rows; the plan's verses: {len(inside):,}")
+    print(f"new {len(a):,} rows / old {len(b):,} rows; the plan's verses ({PLANS[plan_name]}): {len(inside):,}")
     for w in ("inside", "outside"):
         print(f"  {w:7} the plan's verses: " + " / ".join(f"{k} {count[(w, k)]:,}" for k in
                                                          ("same", "only new", "only old", "differs")))
@@ -168,6 +175,7 @@ def main(argv=None):
     c.add_argument("old")
     c.add_argument("--verses", required=True)
     c.add_argument("--out", required=True)
+    c.add_argument("--plan", choices=sorted(PLANS), default="20261126", help="whose plan's verses count as inside")
     r = sub.add_parser("restore")
     r.add_argument("--sha", required=True, help="the new frozen file's sha256")
     r.add_argument("--counts", required=True, help="rows,inserts,updates,removes of the new frozen file")
@@ -189,7 +197,7 @@ def main(argv=None):
         if a.cmd == "save":
             save(a.db, a.out)
         else:
-            compare(a.new, a.old, a.verses, a.out)
+            compare(a.new, a.old, a.verses, a.out, a.plan)
     except (Stop, A.Stop) as e:
         print(f"PROOF {a.cmd.upper()} RESULT: STOP - {e}")
         return 1

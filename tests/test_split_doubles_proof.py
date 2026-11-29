@@ -87,6 +87,26 @@ class Proof(unittest.TestCase):
         self.assertEqual(sorted((r["where"], r["kind"], r["position"]) for r in rows),
                          [("inside", "differs", "1"), ("inside", "only old", "0"), ("outside", "only new", "9")])
 
+    def test_compare_with_the_not_detected_plan(self):
+        import apply_split_doubles_20261128 as A2
+        plan2 = A2.load_plan()
+        c = sqlite3.connect(self.copy)
+        have = {tuple(r) for r in c.execute("SELECT book, chapter, verse FROM verses")}
+        for key3 in sorted({w["key3"] for w in plan2} - have):
+            c.execute("INSERT INTO verses (book, chapter, verse) VALUES (?,?,?)", key3)
+        c.commit()
+        c.close()
+        self.assertEqual(self.run_tool("save", self.copy, self.d / "old.db")[0], 0)
+        rc, out = self.run_tool("compare", self.d / "old.db", self.d / "old.db", "--verses", self.copy,
+                                "--out", self.d / "list.tsv", "--plan", "20261128")
+        self.assertEqual(rc, 0, out)
+        n = len({w["key3"] for w in plan2})
+        self.assertIn(f"the plan's verses (apply_split_doubles_20261128): {n:,}", out)
+        self.assertNotEqual(n, len({w["key3"] for w in PLAN}))
+        rc, out = self.run_tool("compare", self.d / "old.db", self.d / "old.db", "--verses", self.copy,
+                                "--out", self.d / "list2.tsv")
+        self.assertIn(f"the plan's verses (apply_split_doubles_20261126): {len({w['key3'] for w in PLAN}):,}", out)
+
     def test_restore_sets_the_pins_for_one_run_and_puts_them_back(self):
         import restore_surface_fill as rs
         before = {k: getattr(rs, k) for k in P.RESTORE_PINS}
