@@ -155,7 +155,12 @@ check("distinct H-bases with NO bdb entry",
 # BEFORE the write (DESIGN 9.281 (b)): the check fails only below the floor, so 394,553 holds live before and
 # after. The re-frozen fill (abp_surface_fill_20261127.tsv, 3,952 = 3,412 insert + 539 update + 1 remove) on the
 # new builder base 391,142 gives 391,142 + 3,412 - 1 = 394,553. Shortfall 3,411 exactly = the fill is missing.
-SURFACE_FLOOR = 394553
+# FLOOR LOWERED 2026-11-29 to 394,382 (the not-detected split words, DESIGN 9.292-9.295): the write takes live
+# 394,553 -> 394,382 (198 rows lose the number; 176 printed forms go with it, 5 move to the kept row). Lowered
+# BEFORE the write (as DESIGN 9.281 (b)): the check fails only below the floor, so 394,382 holds live before and
+# after. The re-frozen fill (abp_surface_fill_20261129.tsv, 3,778 = 3,236 insert + 541 update + 1 remove) on the
+# new builder base 391,147 gives 391,147 + 3,236 - 1 = 394,382. Shortfall 3,235 exactly = the fill is missing.
+SURFACE_FLOOR = 394382
 # --surface-floor=N (DESIGN 9.120, rebuild-words 9b on the edition upgrade's copy): check THIS run
 # against a declared floor; the constant itself is re-pinned only in the swap commit.
 if "--surface-floor" in sys.argv:                  # the '--surface-floor N' form would be ignored
@@ -165,7 +170,7 @@ SURFACE_FLOOR = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("
 check(f"abp_surface rows BELOW floor {SURFACE_FLOOR}  [fill or a backfill missing?]",
       f"SELECT CASE WHEN count(*) < {SURFACE_FLOOR} THEN {SURFACE_FLOOR} - count(*) ELSE 0 END "
       "FROM abp_surface",
-      note="shortfall vs floor; 3411 = the fill is missing (restore_surface_fill.py); "
+      note="shortfall vs floor; 3235 = the fill is missing (restore_surface_fill.py); "
            "other = backfill_abp_surface.py + backfill_pn_surface.py + build_abp_translit.py")
 
 # ── verses ───────────────────────────────────────────────────────────────────
