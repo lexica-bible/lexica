@@ -1,0 +1,3 @@
+book	chapter	verse	position	action	cls	form	old_form	note
+Exo	8	2	0	update	fill_resolved	ει δε μη	ει δε μη	split doubles, not-detected words: the kept row @0 'But if' keeps its plain-space form; after the write the builder lays the no-break-space copy from @1 'should not' (loses its number) here; restore reason 4 at @0; DESIGN 9.292-9.294
+Amo	3	4	9	update	fill_resolved	έχων	εχων	split doubles, not-detected words: the kept row @9 'having' keeps its accented form; after the write the builder lays the unaccented copy from @10 ', no.' (loses its number) here; restore reason 4 at @9; DESIGN 9.292-9.294
