@@ -103,6 +103,7 @@ python tests/test_read_split_not_detected.py >/dev/null
 python tests/test_split_not_detected.py >/dev/null
 python tests/test_read_stray_pronoun.py >/dev/null
 python tests/test_read_pool_cuts.py >/dev/null
+python tests/test_read_split_moves.py >/dev/null
 python tests/test_delete_account.py >/dev/null
 python tests/test_key_strongs_alias.py >/dev/null
 python tests/test_pin_retrieval_alias.py >/dev/null
