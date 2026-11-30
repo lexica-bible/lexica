@@ -69,7 +69,7 @@ output, if any, rides the step-8 deploy).
    abp_surface fill is frozen in `tests/fixtures/rebuild_trap/abp_surface_fill_20261129.tsv` (3,778 rows =
    3,236 insert + 541 update + 1 remove) — re-frozen by the not-detected split words lane on a whole-file copy
    written by its program, proven there to give back the written table, pinned after the live write of 2026-11-29
-   (DESIGN 9.292-9.297; was `abp_surface_fill_20261127.tsv`, the split double rows lane, DESIGN 9.280-9.289; before
+   (DESIGN 9.292-9.297; was `abp_surface_fill_20261127.tsv`, the split double rows lane, DESIGN 9.280-9.289, removed 11/30, DESIGN 9.299; before
    that `abp_surface_fill_20261126.tsv`, the form-cell lane, removed 11/28, DESIGN 9.291, and
    the 11/15 and 10/25 files) — made from the copy-proof's dry-run report `restore_report_20261129.tsv` with the
    amendment file `tests/fixtures/surface_amend/abp_surface_amend_split_20261129.tsv` (2 rows) laid over it (the frozen file and the report: git-ignored ABP text, on PA and in the local checkout only; the
@@ -80,9 +80,9 @@ output, if any, rides the step-8 deploy).
    (`--prefill` = the builder chain's step-9 table on the written words, 391,147 rows: the not-detected copy-proof's
    `~/edition_upgrade_runs/nd_proof_20261129/builder.db`, sha256 `3f4dfce0…`, repeated slot for slot by the
    re-freeze run (DESIGN 9.295-9.297); its standing home is the sha-checked copy `~/abp_surface_prefill_20261129.db`.
-   Was the 11/27 table `~/abp_surface_prefill_20261127.db`, `c739a168…`, 391,142 rows (DESIGN 9.284-9.290); before that the 11/15 table `~/abp_surface_prefill_20261115.db`, `ea6c54c3…`, 391,141 rows, DESIGN 9.128 / 9.134
+   Was the 11/27 table `~/abp_surface_prefill_20261127.db`, `c739a168…`, 391,142 rows (DESIGN 9.284-9.290; removed 11/30 with the 11/27 report, DESIGN 9.299); before that the 11/15 table `~/abp_surface_prefill_20261115.db`, `ea6c54c3…`, 391,141 rows, DESIGN 9.128 / 9.134
    (removed 11/28 with the 11/15 report, DESIGN 9.291). Since 9.134 `--check` refuses `--csv` while a report is pinned.) **Since the 11/21 swap this check reads CURRENT on a
-   fresh copy of live (P8, DESIGN 9.238); on the 11/26 file with --amend it read CURRENT 11/26 03:09Z (CHECK1126, DESIGN 9.274); the 11/27 file read CURRENT 11/28 01:21Z (DESIGN 9.290); the 11/29 file's check after the not-detected write: DESIGN 9.297 and after.** The 10/25 command, for the record: `… --check --src <src> --prefill ~/bible.db.pre-surface-fill-20261025 --csv ~/abp_surface_fill_dryrun.csv --out tests/fixtures/rebuild_trap/abp_surface_fill_20261025.tsv`
+   fresh copy of live (P8, DESIGN 9.238); on the 11/26 file with --amend it read CURRENT 11/26 03:09Z (CHECK1126, DESIGN 9.274); the 11/27 file read CURRENT 11/28 01:21Z (DESIGN 9.290); the 11/29 file read CURRENT 11/30 02:43Z (DESIGN 9.298-9.299).** The 10/25 command, for the record: `… --check --src <src> --prefill ~/bible.db.pre-surface-fill-20261025 --csv ~/abp_surface_fill_dryrun.csv --out tests/fixtures/rebuild_trap/abp_surface_fill_20261025.tsv`
    (passes only with the 10/25 pin). It writes nothing. **Must print `RESULT: SNAPSHOT CURRENT`.** `STALE SNAPSHOT` = STOP: live's
    table or a fill slot's word row changed since the freeze (or the file is not the pinned one) —
    surface it, never overwrite (a re-freeze is a ruling: `--replace`, without `--check`). `<src>`
