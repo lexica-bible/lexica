@@ -83,11 +83,12 @@ class Trace:
         self.label = None
         self.moves = defaultdict(list)      # label -> [move]
 
-    def __call__(self, rows, lex, carry=False):
+    def __call__(self, rows, lex, carry=False, **kw):
+        # **kw: the build passes ren / refuse_helpers / refusals since DESIGN 9.302 (this read ran 12/1, before)
         before = list(rows)
         for k, r in enumerate(rows):
             rows[k] = r[:11] + (("__T", k, r[11]),) + r[12:]
-        self.real(rows, lex, carry)
+        self.real(rows, lex, carry, **kw)
         after = {}
         for n, r in enumerate(rows):
             tag = r[11]

@@ -30,6 +30,10 @@ LEX_IE = [("G2525", "appoint, be, conduct, make, ordain, set",
           ("G3767", "then, therefore", "certainly, or accordingly"), ("G3303", "indeed, truly", "a particle")]
 
 
+import abp_app_feed as F                           # noqa: E402
+
+
+@unittest.skipUnless(F.FEED_PATH.is_file(), "real feed TSV not present (gitignored)")
 class ReadSplitMoves(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
@@ -62,14 +66,19 @@ class ReadSplitMoves(unittest.TestCase):
     def run_read(self, counts):
         w, v = counts
         buf = io.StringIO()
-        real = R.BW._split_compounds
+        orig = R.BW._split_compounds
+
+        def real(rows, lex, carry=False, ren=None, refuse_helpers=True, refusals=None):
+            # this read ran 12/1, before the DESIGN 9.302 refusal: the build as it was then
+            return orig(rows, lex, carry, ren=ren, refuse_helpers=False, refusals=refusals)
         with mock.patch.multiple(R, WORDS_N=w, VERSES_N=v, SURFACE_N=0, ACTIVE_N=0,
                                  POSITIVES={("Mat 25:21", "2525")}, NEG_PHRASE={("Act 12:5", "Then indeed")},
                                  NEG_NUM=set()), \
                 mock.patch.object(R.BW, "_pronoun_sources", lambda: (None, None)), \
+                mock.patch.object(R.BW, "_split_compounds", real), \
                 contextlib.redirect_stdout(buf):
             rc = R.main(["--db", self.db, "--out", self.out])
-        self.assertIs(R.BW._split_compounds, real, "the build's pass must be put back")
+            self.assertIs(R.BW._split_compounds, real, "the build's pass must be put back")
         return rc, buf.getvalue()
 
     def bad_rows(self):

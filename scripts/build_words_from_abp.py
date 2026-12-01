@@ -467,7 +467,77 @@ def _strip_helper_double_tag(rows: list) -> None:
         rows[i] = r[:3] + ("", "", None) + r[6:]
 
 
-def _split_compounds(rows: list, lex: dict, carry: bool = False) -> None:
+# ── Helper-word refusal in _split_compounds (DESIGN 9.300-9.302) ───────────────
+# The split pass hands a word to a blank neighbour when the word is in that number's
+# dictionary words (load_lexicon: KJV renderings + Strong's definition text). Helper
+# words ride in on prose: "i" from Strong's "i.e.", "to" from "to place down", "it",
+# "a". Measured on live 12/1 (scripts/read_split_moves_20261130.py, DESIGN 9.301-9.302):
+# 17,462 moves, 184 of this shape (Mat 25:21 'I' on καθίστημι, 'will place you' on σέ).
+# A move is refused when all four hold - the ONE definition; the reads import it:
+#   1 the receiver is a content number (not SPLIT_FUNC_NUMS, not εἰμί, not G*)
+#   2 every word it would receive is a helper word (SPLIT_HELPER_WORDS)
+#   3 the holder is a function number
+#   4 the holder would still hold a word that is not its own (split_holder_owns)
+# unless the backwards-pairing pass would repair that pair later in the same build
+# (_backwards_pair_fires - 5 such on 12/1: Zec 8:13, 1Pe 5:12, 2Co 8:10, Eph 3:3,
+# Mat 26:44 read right on live). A refused word stays on its holder: the phrase as
+# ABP prints it. Values are exactly the sets the 12/1 read used.
+SPLIT_PRON_NUMS = frozenset({
+    "1473", "4771", "846", "2249", "5210", "1438", "848", "4572", "1683",
+    "1691", "1698", "1700", "3165", "3427", "3450", "1699",
+    "4571", "4671", "4675", "4674", "2248", "2254", "2257", "2251",
+    "5209", "5213", "5216", "5212",
+})
+SPLIT_FUNC_NUMS = FUNCTION_TAGS | SPLIT_PRON_NUMS | frozenset({
+    "3588", "3748", "3780", "3361", "3364", "5037", "3303", "1211", "2228"})
+SPLIT_NEUTRAL = frozenset({"1510"})          # εἰμί: its own English is helper words
+SPLIT_PRON_WORDS = frozenset({
+    "i", "me", "my", "mine", "myself", "you", "your", "yours", "yourself", "yourselves", "thou", "thee",
+    "thy", "thine", "ye", "he", "him", "his", "himself", "she", "her", "hers", "herself", "it", "its",
+    "itself", "we", "us", "our", "ours", "ourselves", "they", "them", "their", "theirs", "themselves",
+})
+SPLIT_HELPER_WORDS = SCAFFOLD_WORDS | SPLIT_PRON_WORDS | frozenset({
+    "the", "a", "an", "of", "to", "for", "in", "with", "by", "from", "at", "on", "into", "unto", "upon",
+    "over", "under", "through", "than", "as", "o", "no", "nor", "or", "if", "because", "lest", "yet",
+    "even", "also", "this", "these", "those", "who", "which", "what", "whom", "whose", "same", "being",
+})
+SPLIT_CASE_WORDS = frozenset({"to", "for", "of", "with", "by", "on", "in", "from", "at", "upon", "unto",
+                              "into", "against", "before", "among", "over", "toward", "towards"})
+_SPLIT_NORM = re.compile(r"[^\w]")
+
+
+def split_words(text):
+    """Lower-case words with punctuation stripped (the split refusal's and the reads' word test)."""
+    return [n for n in (_SPLIT_NORM.sub("", w).lower() for w in (text or "").split()) if n]
+
+
+def split_holder_owns(hold_base, word, lex, ren):
+    """A word the holder may keep as its own: a pronoun word, one/thing(s)/the article words, its
+    dictionary words; a pronoun also its case words; another function number also the words ABP
+    prints on it elsewhere (the attestation map - never for pronouns: the source's own pooling
+    puts 'may', 'will', ... on G1473)."""
+    if word in SPLIT_PRON_WORDS or word in ARTICLE_STAYS or word in lex.get(hold_base, set()):
+        return True
+    if hold_base in SPLIT_PRON_NUMS:
+        return word in SPLIT_CASE_WORDS
+    return word in (ren or {}).get(hold_base, set())
+
+
+def split_move_refused(hold_base, hold_after, recv_base, received, lex, ren):
+    """Rules 1-4 above for one move (bare bases; hold_after = the holder's English after every
+    move from it; received = the words the receiver would get)."""
+    if not recv_base or recv_base == "*" or recv_base in SPLIT_FUNC_NUMS or recv_base in SPLIT_NEUTRAL:
+        return False
+    rw = split_words(received)
+    if not rw or not all(w in SPLIT_HELPER_WORDS for w in rw):
+        return False
+    if hold_base not in SPLIT_FUNC_NUMS:
+        return False
+    return any(not split_holder_owns(hold_base, w, lex, ren) for w in split_words(hold_after))
+
+
+def _split_compounds(rows: list, lex: dict, carry: bool = False, ren=None,
+                     refuse_helpers: bool = True, refusals: list = None) -> None:
     """
     Redistribute words from compound ABP glosses to subsequent empty-english slots
     using lexicon evidence, then swap position numbers so redistributed words
@@ -483,6 +553,13 @@ def _split_compounds(rows: list, lex: dict, carry: bool = False) -> None:
     (article/copula garbles the leaky lexicon match can't avoid); instead the
     PROVABLY-clean subset is frozen in split_merge_fixes.json and applied as a
     pinned data-patch by fix_split_merges.py. Leave carry=False here.
+
+    refuse_helpers=True (DEFAULT, DESIGN 9.302): a move that split_move_refused judges
+    bad is not made (see the block above split_words). Off with carry=True (the
+    candidate generator's leading-word carry is a different shape), and off only when
+    a read asks for the pre-9.302 behaviour to compare against.
+    ren = the attestation map (split_holder_owns); None = no attested words.
+    refusals = a list each refused move is appended to, (holder pos, receiver pos, word).
 
     Row tuple indices (11 elements while processing):
       0:pos  1:english  2:english_head  3:strongs  4:sbase  5:gpos
@@ -596,6 +673,25 @@ def _split_compounds(rows: list, lex: dict, carry: bool = False) -> None:
         if not taken:
             continue
 
+        # DESIGN 9.302: refuse helper-word moves (split_move_refused), judged against the
+        # holder's English after EVERY move from it, as measured; a refused word goes back
+        # to the holder in its source place. Not with carry (one word per receiver only).
+        if refuse_helpers and not carry:
+            hold_after = " ".join(own)
+            refused = [j for j in taken
+                       if split_move_refused(sbase, hold_after, rows[j][4], " ".join(taken[j]), lex, ren)
+                       and not _backwards_pair_fires(sbase, hold_after, rows[j][4], " ".join(taken[j]), lex)]
+            if refused:
+                for j in refused:
+                    if refusals is not None:
+                        refusals.append((pos_i, rows[j][0], " ".join(taken[j])))
+                    del taken[j]
+                    del taken_gi[j]
+                kept_gi = set(taken_gi.values())
+                own = [w for g, w in enumerate(gloss_words) if g not in kept_gi]
+                if not taken:
+                    continue
+
         # Assign english + inherit bracket_id, abp_pos, and gpos from source.
         # gpos (the position number superscript) moves to the first chip of the
         # compound so it displays before the first visible word.
@@ -680,6 +776,38 @@ def _singular_fw(w):
     return w
 
 
+def _backwards_head(sbase, eng, head):
+    """The function slot's half of the backwards-pairing fingerprint: -> its bare head word
+    when the slot (article/prep) carries a content head that is not a substantival
+    "the X", else None. Shared by _fix_backwards_pairing and the split refusal."""
+    if sbase not in _FUNCTION_FW or not head:
+        return None
+    h = _bare_fw(head)
+    if not h or h in _SKIP_HEAD_FW:
+        return None
+    toks = (eng or "").split()
+    if toks and _bare_fw(toks[0]) in _DET_FW:        # substantival "the X" = legit
+        return None
+    return h
+
+
+def _backwards_pair(h, nsb, neng_raw, lex):
+    """The neighbour's half: a content slot showing only a connector, whose meaning holds h."""
+    if not nsb or nsb in _FUNCTION_FW or nsb in ("*", ""):
+        return False
+    neng = (neng_raw or "").strip().lower().strip(".,;:")
+    d = lex.get(nsb, set())
+    return neng in _CONNECTOR_FW and (h in d or _singular_fw(h) in d)
+
+
+def _backwards_pair_fires(hold_base, hold_eng, recv_base, recv_eng, lex):
+    """Would _fix_backwards_pairing swap this holder / receiver pair after the split (the two
+    sit side by side after _split_compounds fronts the receiver)? DESIGN 9.302: such a move
+    is not refused - the later swap puts the noun's number under the noun."""
+    h = _backwards_head(hold_base, hold_eng, _head_word(hold_eng) if hold_eng else None)
+    return bool(h) and _backwards_pair(h, recv_base, recv_eng, lex)
+
+
 def _fix_backwards_pairing(rows: list, lex: dict) -> None:
     """Swap the Greek tag on the two slots of a backwards number-pairing (see note
     above). Acts only on the high-precision fingerprint: a function-word slot
@@ -690,25 +818,15 @@ def _fix_backwards_pairing(rows: list, lex: dict) -> None:
     by_pos = {r[0]: i for i, r in enumerate(rows)}
     for idx, r in enumerate(rows):
         pos, eng, head, sbase = r[0], r[1], r[2], r[4]
-        if sbase not in _FUNCTION_FW or not head:
-            continue
-        h = _bare_fw(head)
-        if not h or h in _SKIP_HEAD_FW:
-            continue
-        toks = (eng or "").split()
-        if toks and _bare_fw(toks[0]) in _DET_FW:        # substantival "the X" = legit
+        h = _backwards_head(sbase, eng, head)
+        if not h:
             continue
         for delta in (1, -1):
             nidx = by_pos.get(pos + delta)
             if nidx is None:
                 continue
             nb  = rows[nidx]
-            nsb = nb[4]
-            if not nsb or nsb in _FUNCTION_FW or nsb in ("*", ""):
-                continue
-            neng = (nb[1] or "").strip().lower().strip(".,;:")
-            d    = lex.get(nsb, set())
-            if neng in _CONNECTOR_FW and (h in d or _singular_fw(h) in d):
+            if _backwards_pair(h, nb[4], nb[1], lex):
                 a, b = rows[idx], rows[nidx]
                 # swap Greek identity (strongs=3, sbase=4, morph=11, lemma=12)
                 rows[idx]  = (a[0], a[1], a[2], b[3], b[4], a[5], a[6], a[7],
@@ -1854,7 +1972,8 @@ def _star_name_heads(rows: list) -> None:
 def build_verse_words(abp_words: list, bh_rows: list, lex: dict = None,
                       ren: dict = None, article_refusals: list = None,
                       names: set = None, pn_star_refusals: list = None,
-                      bh_match_english: list = None) -> list:
+                      bh_match_english: list = None, split_refuse: bool = True,
+                      split_refusals: list = None) -> list:
     """
     Combine ABP word list with BH metadata.
     Bracket groups and reading order within brackets come from ABP position
@@ -1978,7 +2097,8 @@ def build_verse_words(abp_words: list, bh_rows: list, lex: dict = None,
     # ren+names both required; either missing leaves the pass INERT (zero writes).
     _redistribute_pn_star_merge(rows, ren, names, pn_star_refusals)
     if lex:
-        _split_compounds(rows, lex)
+        # ren: the helper refusal's attested words; split_refuse / split_refusals: DESIGN 9.302
+        _split_compounds(rows, lex, ren=ren, refuse_helpers=split_refuse, refusals=split_refusals)
         _fix_backwards_pairing(rows, lex)
     _split_pn_article_lump(rows)
 
@@ -2323,6 +2443,7 @@ class AppTransplant:
         self.merge_members = []     # §9.73: one row per merge pair, MERGE_PAIR_HEADER order
         self.edge_members = []      # §9.75: one row per edge split, EDGE_SPLIT_HEADER order
         self.verdict = {}           # our key -> '' (eligible) or the outcome / reason
+        self.split_skipped = set()  # DESIGN 9.302: composed with the refusal OFF (sets did not line up)
         # step-4 A dry-run output (edition upgrade DESIGN §9.139 (1) / §9.142 (4)): OFF unless asked
         # for; when on it only READS old_rows / composed and appends here, so A's rows are unchanged.
         self.record_cells = record_cells
@@ -2397,10 +2518,19 @@ class AppTransplant:
             return self._fail(key, "dotted", i, ours[i], feeds[i])
         return self._fail(key, "other", i, ours[i], feeds[i])
 
-    def apply(self, key, raw_words, corrs, old_rows, bh_rows, lex, ren=None, names=None):
+    def apply(self, key, raw_words, corrs, old_rows, bh_rows, lex, ren=None, names=None,
+              old_refused=None):
         """-> the rows to insert for this verse: the composed rows on a pass, else
         old_rows unchanged. raw_words = parse_abp_line words BEFORE pronoun correction;
-        corrs = the OLD set's correct_verse output (None when no Rahlfs/TAGNT)."""
+        corrs = the OLD set's correct_verse output (None when no Rahlfs/TAGNT).
+
+        DESIGN 9.302 - the split helper-word refusal never changes this step's verdict: when
+        the refusal fired in the OLD build (old_refused) or the FEED build, both sets are
+        built again with it OFF and the strict test (passdiff) is judged on those, as before
+        the refusal existed. On a pass the refused sets are composed when they line up row
+        for row (positions + numbers); when they do not (the refusal fired in one set only),
+        the OFF sets are composed, the verse stays as it was, and it is counted
+        (tally 'split_refusal_skipped', self.split_skipped)."""
         outcome, reason = self.decide(key)
         if outcome != "compose":
             self.tally[outcome] += 1
@@ -2421,15 +2551,40 @@ class AppTransplant:
             return old_rows
         if corrs is not None:
             feed_words = apply_pronoun_corrections(feed_words, corrs, [], "")
+        feed_refused: list = []
         feed_rows = build_verse_words(feed_words, bh_rows, lex, ren=ren, article_refusals=[],
                                       names=names, pn_star_refusals=[],
-                                      bh_match_english=[w[0] for w in raw_words])
-        bad = None
-        if len(feed_rows) != len(old_rows):
-            bad = min(len(feed_rows), len(old_rows))
+                                      bh_match_english=[w[0] for w in raw_words],
+                                      split_refusals=feed_refused)
+
+        def _misfit(o_rows, f_rows):
+            if len(f_rows) != len(o_rows):
+                return min(len(f_rows), len(o_rows))
+            return next((k for k, (o, f) in enumerate(zip(o_rows, f_rows))
+                         if o[0] != f[0] or o[3] != f[3] or o[4] != f[4]), None)
+
+        if old_refused or feed_refused:          # DESIGN 9.302: judge the verdict with the refusal OFF
+            old_words = (apply_pronoun_corrections(list(raw_words), corrs, [], "")
+                         if corrs is not None else raw_words)
+            old_off = build_verse_words(old_words, bh_rows, lex, ren=ren, article_refusals=[],
+                                        names=names, pn_star_refusals=[], split_refuse=False)
+            feed_off = build_verse_words(feed_words, bh_rows, lex, ren=ren, article_refusals=[],
+                                         names=names, pn_star_refusals=[],
+                                         bh_match_english=[w[0] for w in raw_words], split_refuse=False)
+            bad = _misfit(old_off, feed_off)
+            if bad is None and _misfit(old_rows, feed_rows) is not None:
+                self.tally["split_refusal_skipped"] += 1
+                self.split_skipped.add(key)
+                old_rows, feed_rows = old_off, feed_off
+            elif bad is not None:
+                o = old_off[bad][3] if bad < len(old_off) else ""
+                f = feed_off[bad][3] if bad < len(feed_off) else ""
+                self.tally["strict_fail"] += 1
+                self._fail(key, "passdiff", bad, o, f)
+                self.verdict[key] = "passdiff"
+                return old_rows
         else:
-            bad = next((k for k, (o, f) in enumerate(zip(old_rows, feed_rows))
-                        if o[0] != f[0] or o[3] != f[3] or o[4] != f[4]), None)
+            bad = _misfit(old_rows, feed_rows)
         if bad is not None:
             o = old_rows[bad][3] if bad < len(old_rows) else ""
             f = feed_rows[bad][3] if bad < len(feed_rows) else ""
@@ -2632,9 +2787,11 @@ def app_dry_run(app, verse_keys=None, bh_index=None, lex=None, ren=None, names=N
         slug = ABBREV_TO_SLUG.get(abbrev)
         bh_rows = bh_index.get((slug, chapter, verse), []) if slug else []
         words, corrs = _pronoun_corrections(abbrev, chapter, verse, raw_words, rahlfs, tagnt, [])
+        old_refused: list = []
         old_rows = build_verse_words(words, bh_rows, lex, ren=ren, article_refusals=[],
-                                     names=names, pn_star_refusals=[])
-        app.apply(key, raw_words, corrs, old_rows, bh_rows, lex, ren=ren, names=names)
+                                     names=names, pn_star_refusals=[], split_refusals=old_refused)
+        app.apply(key, raw_words, corrs, old_rows, bh_rows, lex, ren=ren, names=names,
+                  old_refused=old_refused)
     return skipped
 
 
@@ -2785,12 +2942,14 @@ def run(bible_db: str, scrape_db: str, app: "AppTransplant" = None, app_out: str
 
         verse_log: list = []
         star_log: list = []
+        old_refused: list = []      # DESIGN 9.302: the split refusals in the OLD build
         word_rows = build_verse_words(abp_words, bh_rows, lex,
                                       ren=ren, article_refusals=verse_log,
-                                      names=names, pn_star_refusals=star_log)
+                                      names=names, pn_star_refusals=star_log,
+                                      split_refusals=old_refused)
         if app is not None:         # derivation A: compose OLD + FEED sets, or keep OLD
             word_rows = app.apply((abbrev, chapter, verse), raw_words, corrs, word_rows,
-                                  bh_rows, lex, ren=ren, names=names)
+                                  bh_rows, lex, ren=ren, names=names, old_refused=old_refused)
         for entry in verse_log:
             if entry[3] == "WRITTEN":
                 article_writes += 1
@@ -2972,6 +3131,13 @@ def run_test(scrape_db: str, book_abbrev: str = "Gen", chapter: int = 1,
         print()
 
 
+# DESIGN 9.302 (2): no words rebuild between the split-refusal change landing and the live
+# write that brings live to the same rows (lane B's pins). A full build STOPS while this is
+# set; dry runs, --test and the reads still run. Cleared in B's pin commit, by ruling.
+REBUILD_HOLD = ("DESIGN 9.302: the split helper-word refusal changed what a rebuild writes; "
+                "live gets the same rows by lane B first, and B's pin commit clears this hold")
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser(
@@ -3056,6 +3222,9 @@ def main():
         bible_db = args.bible_db if Path(args.bible_db).exists() else None
         run_test(args.scrape_db, args.book, args.chapter, args.verse, bible_db)
     else:
+        if REBUILD_HOLD:
+            print(f"STOP: words rebuild on hold - {REBUILD_HOLD}. Nothing written.")
+            sys.exit(1)
         for path in (args.bible_db, args.scrape_db):
             if not Path(path).exists():
                 print(f"ERROR: {path} not found.")

@@ -101,6 +101,8 @@ jobs:
           python tests/test_read_stray_pronoun.py
           python tests/test_read_pool_cuts.py
           python tests/test_read_split_moves.py
+          python tests/test_split_refusal.py
+          python tests/test_read_split_refusal.py
           python tests/test_delete_account.py
           python tests/test_key_strongs_alias.py
           python tests/test_pin_retrieval_alias.py

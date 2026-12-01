@@ -5,6 +5,11 @@ description: Step-by-step to safely rebuild the ABP words table (copy-first → 
 You're rebuilding the `words` table. This is high-stakes, data-integrity work (HIGH effort —
 read as many spots as the trace needs). Follow this checklist exactly.
 
+**ON HOLD (DESIGN 9.302 (2)): no words rebuild until the split helper-word lane's B pins land.** Lane A
+changed what `_split_compounds` writes (helper-word moves refused); live gets the same rows by lane B's
+live write first. `build_words_from_abp.py` STOPS a full build while `REBUILD_HOLD` is set (dry runs,
+`--test` and the reads still run); B's pin commit clears it, by ruling.
+
 **Hard safety rules first (also in CLAUDE.md "Do Not"):**
 - bible.db lives on PythonAnywhere ONLY — never rebuild against a local DB, never the live file.
 - NEVER `DELETE FROM words` / `DELETE FROM verses` by hand — OT and NT words share the table.

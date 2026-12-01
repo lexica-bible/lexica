@@ -174,7 +174,7 @@ def _iter_built(bh_index, lex, rahlfs, tagnt, want_affected):
     real_split = B._split_compounds
     holder = {"recips": [], "nrecip": 0, "fnwords": []}
 
-    def wrapped(rows, lexicon, carry=False):
+    def wrapped(rows, lexicon, carry=False, **kw):
         before_ne = sum(1 for r in rows if (r[1] or "").strip())
         # heads present per base BEFORE the split (the source slots' own words)
         before = defaultdict(Counter)
@@ -184,7 +184,7 @@ def _iter_built(bh_index, lex, rahlfs, tagnt, want_affected):
                 before[r[4]][r[2]] += 1
             elif (r[1] or "").strip():
                 before_fn[r[4]][(r[1] or "").strip().lower()] += 1
-        real_split(rows, lexicon, carry)
+        real_split(rows, lexicon, carry, **kw)
         after_ne = sum(1 for r in rows if (r[1] or "").strip())
         # TOTAL recipient slots the split filled (incl function words) — reconciles with the
         # sizing script's net-non-empty-increase count (~18,339).
@@ -317,9 +317,9 @@ def _iter_built_app(bh_index, lex, rahlfs, tagnt, app, ren, names, verse_keys, s
     real_split, real_bvw = B._split_compounds, B.build_verse_words
     calls, cur = [], {}
 
-    def wrapped(rows, lexicon, carry=False):
+    def wrapped(rows, lexicon, carry=False, **kw):
         snap = list(rows)
-        real_split(rows, lexicon, carry)
+        real_split(rows, lexicon, carry, **kw)
         filled, n_amb = _filled(snap, rows)
         if amb is not None and n_amb:
             amb.append((cur["ref"], n_amb))

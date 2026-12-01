@@ -43,9 +43,9 @@ _orig = B._split_compounds
 tot = {"slots": 0, "verses": 0}
 
 
-def _counting(rows, lex):
+def _counting(rows, lex, *a, **kw):
     before = nonempty_real(rows)
-    _orig(rows, lex)
+    _orig(rows, lex, *a, **kw)
     gained = nonempty_real(rows) - before
     if gained > 0:
         tot["slots"] += gained

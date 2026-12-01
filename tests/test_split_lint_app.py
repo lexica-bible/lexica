@@ -178,7 +178,7 @@ class C_Ownership(Base):
     def test_planted_ambiguous_split_counted_by_both(self):
         # a stand-in split: two G3588 slots, one with 'the', one empty; afterwards both changed,
         # positions swapped -> the pairing is not certain: the lint skips + counts, the sizer counts
-        def fake(rows, lexicon, carry=False):
+        def fake(rows, lexicon, carry=False, **kw):
             a, b = rows[0], rows[1]
             rows[0] = (1, "of the", "the") + a[3:]
             rows[1] = (0, "the", "the") + b[3:]
@@ -223,9 +223,9 @@ class C2_FilledSlots(unittest.TestCase):
         rows = []
         real = B._split_compounds
 
-        def grab(r, lexicon, carry=False):
+        def grab(r, lexicon, carry=False, **kw):
             rows.append(list(r))
-            real(r, lexicon, carry)
+            real(r, lexicon, carry, **kw)
             rows.append(list(r))
         with mock.patch.object(B, "_split_compounds", grab):
             B.build_verse_words(B.parse_abp_line(f"(Gen 1:1) {line}")[3], [], LEX)

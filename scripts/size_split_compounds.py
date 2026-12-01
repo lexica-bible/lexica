@@ -47,7 +47,7 @@ def size_app(app, bh_index, lex, rahlfs, tagnt, ren, names, verse_keys):
     real_split, real_bvw = B._split_compounds, B.build_verse_words
     runs, amb = [], [0]
 
-    def wrapped(rows, lexicon, carry=False):
+    def wrapped(rows, lexicon, carry=False, **kw):
         # the split permutes positions and sorts the list (build :623-627): follow each row by
         # its Greek side (idx 3, 4, 7, 8, 9, 11, 12), which the split never changes, pairing
         # before and after rows of one Greek side in position order
@@ -56,7 +56,7 @@ def size_app(app, bh_index, lex, rahlfs, tagnt, ren, names, verse_keys):
         for r in sorted(rows, key=lambda r: r[0]):
             was.setdefault(greek(r), []).append(not (r[1] or "").strip())
         before = list(rows)
-        real_split(rows, lexicon, carry)
+        real_split(rows, lexicon, carry, **kw)
         # a Greek side shared by rows the split CHANGED, some empty before and some not: the pairing
         # below is by position order, not certain - counted (the lint counts the same and skips them)
         changed = [r for r in before if r not in rows]
@@ -202,12 +202,12 @@ def main():
     samples = []
     NT = set(B.ABBREV_TO_SLUG) - set(list(B.ABBREV_TO_SLUG)[:39])  # NT abbrevs (last 27)
 
-    def wrapped(rows, lexicon, carry=False):
+    def wrapped(rows, lexicon, carry=False, **kw):
         # split conserves words but spreads a compound gloss across empty slots, so
         # (non-empty slots after) - (before) = recipient slots the split filled.
         before_ne = sum(1 for r in rows if (r[1] or "").strip())
         before_glosses = [r[1] for r in rows if (r[1] or "").strip()]
-        real_split(rows, lexicon, carry)
+        real_split(rows, lexicon, carry, **kw)
         after_ne = sum(1 for r in rows if (r[1] or "").strip())
         d = after_ne - before_ne
         if d > 0:

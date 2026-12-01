@@ -30,6 +30,10 @@ LEX = [("G2525", "appoint, make, ordain, set", "to place down (permanently), i.e
        ("G3004", "say, speak", "to say")]
 
 
+import abp_app_feed as F                           # noqa: E402
+
+
+@unittest.skipUnless(F.FEED_PATH.is_file(), "real feed TSV not present (gitignored)")
 class ReadPoolCuts(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
@@ -67,8 +71,14 @@ class ReadPoolCuts(unittest.TestCase):
         w, v = counts
         buf = io.StringIO()
         pos = positives if positives is not None else {("Mat 25:21", "2525"), ("Exo 2:10", "337")}
+        orig = R.BW._split_compounds
+
+        def as_it_ran(rows, lex, carry=False, ren=None, refuse_helpers=True, refusals=None):
+            # this read ran 11/30, before the DESIGN 9.302 refusal: the build as it was then
+            return orig(rows, lex, carry, ren=ren, refuse_helpers=False, refusals=refusals)
         with mock.patch.multiple(R, WORDS_N=w, VERSES_N=v, SURFACE_N=0, ACTIVE_N=0, POSITIVES=pos), \
                 mock.patch.object(R.BW, "_pronoun_sources", lambda: (None, None)), \
+                mock.patch.object(R.BW, "_split_compounds", as_it_ran), \
                 contextlib.redirect_stdout(buf):
             rc = R.main(["--db", self.db, "--out", self.out])
         return rc, buf.getvalue()
