@@ -75,6 +75,7 @@ class Trace:
         self.real = BW._split_compounds
         self.refuse = True
         self.calls = []             # one list of moves per call, in call order
+        self.rcalls = []            # the build's own refusal log per call, same order
 
     def __call__(self, rows, lex, carry=False, ren=None, refuse_helpers=True, refusals=None):
         self.moves = []
@@ -82,7 +83,15 @@ class Trace:
         before = list(rows)
         for k, r in enumerate(rows):
             rows[k] = r[:11] + (("__T", k, r[11]),) + r[12:]
-        self.real(rows, lex, carry, ren=ren, refuse_helpers=self.refuse and refuse_helpers, refusals=refusals)
+        mine = []
+        self.real(rows, lex, carry, ren=ren, refuse_helpers=self.refuse and refuse_helpers, refusals=mine)
+        if refusals is not None:
+            refusals.extend(mine)
+        bypos = {r[0]: r for r in before}
+        self.rcalls.append([dict(hold_base=bypos[hp][4] or "", hold_before=bypos[hp][1], recv_base=bypos[rp][4] or "",
+                                 recv_eng=w.replace(" (kept with the phrase)", ""), cascade=w.endswith("(kept with the phrase)"),
+                                 hold_pos=hp, recv_pos=rp)
+                            for hp, rp, w in mine])
         after = {}
         for n, r in enumerate(rows):
             tag = r[11]
@@ -164,6 +173,7 @@ def main(argv=None):
     final = {}                                    # verse -> {False: rows, True: rows}
     verdict_diff = []
     skipped_verses = []                           # DESIGN 9.302: composed with the refusal OFF
+    build_refusals = []                           # the changed build's own refusal log, inserted builds only
     try:
         for ab, c, vs, raw in BW.iter_verses(*BW._abp_sources()):
             key = (ab, c, vs)
@@ -172,6 +182,7 @@ def main(argv=None):
             for refuse in (False, True):
                 tr.refuse = refuse
                 tr.calls = []
+                tr.rcalls = []
                 wds, corrs = BW._pronoun_corrections(ab, c, vs, raw, rahlfs, tagnt, [])
                 old_refused = []
                 old_rows = BW.build_verse_words(wds, [], lex, ren=ren, article_refusals=[], names=names,
@@ -181,10 +192,15 @@ def main(argv=None):
                 skipped = refuse and key in app.split_skipped
                 vd[refuse] = app.verdict.get(key)
                 # the call whose rows were inserted: old ON = 0; feed ON = 1; on a skipped verse feed OFF = 3
-                calls = tr.calls[(3 if skipped else 1) if composed else 0] if tr.calls else []
+                ci = (3 if skipped else 1) if composed else 0
+                calls = tr.calls[ci] if tr.calls else []
                 for m in calls:
                     m.update(verse=name, key=key, build=("feed" if composed else "old") + (" (OFF)" if skipped else ""))
                     moves[refuse].append(m)
+                if refuse and tr.rcalls and not skipped:
+                    for x in tr.rcalls[ci]:
+                        x.update(verse=name, key=key)
+                        build_refusals.append(x)
                 got[refuse] = rows
                 if skipped:
                     skipped_verses.append(name)
@@ -218,15 +234,23 @@ def main(argv=None):
           f" - {'PASS' if m2 else 'FAILED'}")
     bad += not m2
 
-    # --- M1: ON moves = OFF moves minus the refused ---
+    # --- M1: ON moves = OFF moves minus what the changed build refused (its own log) ---
+    # The build logs each refused move, and each move it keeps with its phrase because a refused word before it went
+    # back to the holder (else fronting it would put the phrase out of order: Act 24:23, Psa 81:14).
     off_keys = Counter(mkey(m) for m in moves[False])
     on_keys = Counter(mkey(m) for m in moves[True])
-    want = off_keys - Counter(mkey(m) for m in refused)
-    m1 = on_keys == want
-    print(f"M1 moves ON = moves OFF minus the refused: OFF {len(moves[False]):,}, refused {len(refused)}, exempt "
-          f"(the later backwards swap repairs them) {len(exempt)}, kept as they are because the verse's two sets did "
-          f"not line up {len(kept_skip)}, ON {len(moves[True]):,}; kept moves identical: "
-          f"{'yes' if m1 else 'NO'} - {'PASS' if m1 else 'FAILED'}")
+    rule_log = [x for x in build_refusals if not x["cascade"]]
+    cascade = [x for x in build_refusals if x["cascade"]]
+    want = off_keys - Counter(mkey(x) for x in build_refusals)
+    m1 = on_keys == want and Counter(mkey(x) for x in rule_log) == Counter(mkey(m) for m in refused)
+    print(f"M1 moves ON = moves OFF minus the refused: OFF {len(moves[False]):,}; refused by the rule {len(rule_log)} "
+          f"(predicted from the OFF moves {len(refused)}: {'the same moves' if Counter(mkey(x) for x in rule_log) == Counter(mkey(m) for m in refused) else 'NOT the same'}); "
+          f"kept with their phrase {len(cascade)}; exempt (the later backwards swap repairs them) {len(exempt)}; kept as "
+          f"they are because the verse's two sets did not line up {len(kept_skip)}; ON {len(moves[True]):,}; every "
+          f"other move identical: {'yes' if on_keys == want else 'NO'} - {'PASS' if m1 else 'FAILED'}")
+    for x in cascade:
+        print(f"  kept with its phrase: {x['verse']} holder @{x['hold_pos']} G{x['hold_base']} {x['hold_before']!r}, the "
+              f"word {x['recv_eng']!r} for @{x['recv_pos']} G{x['recv_base']}")
     if not m1:
         for k in list((want - on_keys).elements())[:10]:
             print(f"  expected, not made ON: {k}")
@@ -291,7 +315,10 @@ def main(argv=None):
     with open(os.path.join(args.out, "refused.tsv"), "w", encoding="utf-8", newline="\n") as f:
         f.write("verse\tbuild\tkind\tholder_pos\tholder_num\tholder_before\tholder_after_old\treceiver_pos\t"
                 "receiver_num\treceived_old\n")
-        for kind, ms in (("refused", refused), ("exempt", exempt), ("kept: sets did not line up", kept_skip)):
+        ck = {mkey(x) for x in cascade}
+        cascade_moves = [m for m in moves[False] if mkey(m) in ck]
+        for kind, ms in (("refused", refused), ("kept with its phrase", cascade_moves), ("exempt", exempt),
+                         ("kept: sets did not line up", kept_skip)):
             for m in ms:
                 f.write("\t".join(fmt(x) for x in (m["verse"], m["build"], kind, m["hold_pos"], m["hold_num"],
                                                      m["hold_before"], m["hold_after"], m["recv_pos"], m["recv_num"],

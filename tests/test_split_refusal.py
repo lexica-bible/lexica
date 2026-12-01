@@ -59,6 +59,20 @@ class SplitRefusal(unittest.TestCase):
         self.assertEqual(log, [])
         self.assertEqual(sorted((r[1], r[3]) for r in rows), [("place", "2525"), ("you", "4571")])
 
+    def test_partial_refusal_keeps_phrase_in_order(self):
+        # Act 24:23 shape: 'his own people' on the article, ἴδιος and αὐτοῦ blank. 'his' -> ἴδιος is refused;
+        # 'own' -> αὐτοῦ (a function receiver) is not, but fronting it alone would read 'own | his people'.
+        lex = {"2398": {"his", "acquaintance", "own", "private", "proper"}, "846": {"he", "it", "own", "same"},
+               "3588": {"the", "this", "that", "one"}}
+        rows, log = [row(13, "his own people", "3588"), row(14, None, "2398"), row(15, None, "846")], []
+        BW._split_compounds(rows, lex, ren={}, refusals=log)
+        self.assertEqual([(r[0], r[1], r[3]) for r in rows],
+                         [(13, "his own people", "3588"), (14, None, "2398"), (15, None, "846")])
+        self.assertEqual(log, [(13, 14, "his"), (13, 15, "own (kept with the phrase)")])
+        rows = [row(13, "his own people", "3588"), row(14, None, "2398"), row(15, None, "846")]
+        BW._split_compounds(rows, lex, ren={}, refuse_helpers=False)
+        self.assertEqual([r[1] for r in sorted(rows)], ["his", "own", "people"])    # the old cut, in order
+
     def test_backwards_pairing_exempt(self):
         rows, log = [row(5, "a blessing.", "1722"), row(6, None, "2129")], []
         self.assertTrue(BW.split_move_refused("1722", "blessing.", "2129", "a", LEX, {}))

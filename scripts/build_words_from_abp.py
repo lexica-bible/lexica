@@ -687,6 +687,21 @@ def _split_compounds(rows: list, lex: dict, carry: bool = False, ren=None,
                         refusals.append((pos_i, rows[j][0], " ".join(taken[j])))
                     del taken[j]
                     del taken_gi[j]
+                # A refused word goes back into the holder; a word still handed on that sits AFTER any word
+                # the holder now keeps would be fronted before it and the phrase would read out of order
+                # (Act 24:23 'own' | 'his people'; Psa 81:14 'the' | 'not less' - found 12/1 by the lane-B
+                # input read). Such a word stays with the holder too, so the phrase stays whole in order.
+                while taken:
+                    kept_gi = set(taken_gi.values())
+                    first_own = min((g for g in range(len(gloss_words)) if g not in kept_gi), default=None)
+                    late = [j for j in taken if first_own is not None and taken_gi[j] > first_own]
+                    if not late:
+                        break
+                    for j in late:
+                        if refusals is not None:
+                            refusals.append((pos_i, rows[j][0], " ".join(taken[j]) + " (kept with the phrase)"))
+                        del taken[j]
+                        del taken_gi[j]
                 kept_gi = set(taken_gi.values())
                 own = [w for g, w in enumerate(gloss_words) if g not in kept_gi]
                 if not taken:
