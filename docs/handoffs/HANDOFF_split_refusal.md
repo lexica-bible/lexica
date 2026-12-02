@@ -1,0 +1,67 @@
+# HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
+
+**SUCCESSOR START (2026-12-02).** Rulings live ONLY in `DESIGN_q2_build.md` §9 (this lane: §9.299-§9.304).
+Nothing from lane B is written to live. **Your first job is to wait for the ruling chat's answer to the
+finding below** — do not draft B's write program until it rules.
+
+## Where it stands
+- **The defect (§9.300-9.302):** `_split_compounds` hands a helper word ("I", "to", "his", "the") from a
+  pooled ABP phrase to a blank neighbour because the word appears in that number's Strong's text, so the verb's
+  meaning stays on a pronoun/particle (Mat 25:21: "I" on καθίστημι, "will place you" on σέ). 184 moves by the
+  rule; 179 refused, 5 exempt (the later backwards-pairing swap already repairs them).
+- **Lane A = the build change, ACCEPTED (§9.303, §9.304):** e59da770 + the in-order fix 4dd2ca89.
+  `build_words_from_abp.py` sha 03943a74…. Accepted figures: OFF 17,462 moves, ON 17,281 = 17,462 − 179 − 2
+  (2 kept with their phrase: Act 24:23, Psa 81:14); 177 verses / 360 changed rows.
+- **THE HOLD IS ON:** `REBUILD_HOLD` in `build_words_from_abp.py` stops every full words build ("STOP: words
+  rebuild on hold"); `/rebuild-words` carries the ON HOLD note. It is lifted only by B's pin commit, by ruling
+  (§9.302 (2)). Do not lift it for a proof (§9.304 (15)).
+- **Lane B = the live write.** Rows file `rows_split_refusal.tsv` (2,482 lines, sha d627c792…) was drawn by
+  `scripts/read_split_refusal_draft_20261201.py` and ACCEPTED for the copy proof (§9.304). It sits on PA in
+  `~/edition_upgrade_runs/split_laneb_draft_20261201/draft/` and locally in `abp_helps/split_laneb_draft_x/`
+  (gitignored). §9.304 set conditions (10)-(15) for the write program and copy proof.
+
+## THE FINDING (12/2) — the rows file is not "build-equal" in 18 verses
+- The draft re-ran only the build function (+ the app step, BibleHub on). A real rebuild then runs
+  `scripts/finish_rebuild.sh` and /rebuild-words 8b. CC's condition-(4) answer ("a rebuild with A writes the
+  same") was never checked against that chain.
+- **Confirmed:** finish step 2 `fix_idios_own.py` targets exactly the shape the changed build leaves in the
+  "his/their/your own" verses — the phrase on the article G3588, an EMPTY ἴδιος G2398 right next to it — and
+  moves the phrase onto ἴδιος. 19 refused moves in 18 verses: 1Co 3:8, 1Co 7:37, 1Th 2:14, 1Th 2:15, 1Th 4:11,
+  1Ti 3:12, 2Pe 3:17, Act 1:7, Act 21:6, Act 24:23, Heb 9:12, Jas 1:14, Joh 1:11 (×2), Joh 10:3, Joh 10:4,
+  Joh 19:27, Jud 1:6, Mat 25:15. So a rebuild would write 'his own' on ἴδιος, not on the article as the rows
+  file says, and the rows file's after-state is the very click-target defect that step repairs.
+  (Adjacency confirmed in the rows file, e.g. Joh 1:11 @1 'his own' G3588, @2 blank G2398. Its same-bracket
+  test was not checked.)
+- **Not checked at all:** the other finish steps over the NEW rows — import_tipnr (is_pn), fix_subject_reorder,
+  fix_mat25_37, fix_supplied_attach, fix_theos_filler_tags, fix_split_merges (it has patches in Luk 6:46,
+  Mar 11:28 and Mat 1:19, at other positions), fix_kyrios_mistags, fix_merge_misses, dedup_words,
+  fix_bracket_punct, the verses corrections, fix_emdash, fix_split_flip, the words corrections — and 8b / lane-3.
+- What D2 proved ("live = the OFF build") is only that the chain left the OLD rows alone. It says nothing
+  about the new ones.
+
+## What the next step needs (for the ruling chat to choose; CC's pick first)
+1. **(CC's pick) Re-draw B's after-state from the build PLUS the finish chain.** The honest oracle is a full
+   build + `finish_rebuild.sh` (+ 8b) on a throwaway copy, with A, diffed against live: the diff IS lane B's
+   rows. Because of the hold, this needs a proof entry point that runs the build on a copy that can never be
+   swapped, with the hold kept in `main()`. That is §9.304 (15)'s question, and it goes to the ruling chat.
+2. A cheaper alternative: walk each finish step's pattern over the 360 new rows by hand/script and re-draw.
+   This is weaker, because it repeats the "by construction" proof §9.304 (12) rejects.
+- Visible-change note for the ruling chat: in the 18 verses the reader would end with 'his own' as one chip
+  on ἴδιος (the correct click target), not on the article. That is a different holder from what §9.302
+  approved ("one chip on its holder"), so it needs a look.
+
+## Still owed after the redraw (from §9.302-9.304)
+(10) the check prints the after-figures (words 626,309 / verses 31,237 / abp_surface 394,382 / active 1,826;
+whether the floor moves); (11) the form lines by kind against the forms that change place; (12) build-equal
+proved on the copy, every column, and the re-frozen fill restoring the written forms table (the 198's path:
+copy proof → restore dry run → re-freeze block → live → pins → 1a check); (13) SPLIT-DOUBLE 1024 /
+SPLIT-DOUBLE-2 396 / active 1,826 gated at every step; (14) the notes listing before any write (3 word-spot
+notes sit in these verses; a note on a changed row goes to the ruling chat); Job 22:8's EU-Job22:8 re-key
+(ids 324/325 superseded + 2 new rows), re-derived from the new after-state.
+Then: the 31 held words, then the 3 held from before (Exo 33:3, Eze 28:3, Eze 36:14), each its own item.
+
+## The 198's path (copy this, don't re-derive)
+`scripts/apply_split_doubles_20261128.py` (check/apply/after/undo) and the blocks `block_nd_proof.sh` →
+`block_nd_refreeze.sh` → `block_nd_apply_live.sh` → `block_nd_check_1129.sh` in `drafts/SPLIT_DOUBLES/`.
+B is wider than the 198: it writes english / english_head / italic / italic_words / greek_pos as well as the
+Greek-word columns, and it moves forms rather than dropping them.
