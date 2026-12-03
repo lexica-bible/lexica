@@ -209,7 +209,7 @@ def digests(conn, table):
     d = {}
     for r in conn.execute(_sel(table, cols)):
         k = (r[0], r[1])
-        d[k] = (d.get(k, 0) + hash(tuple(r[2:]))) & _MASK
+        d[k] = (d.get(k, 0) + hash(tuple((x.__class__, x) for x in r[2:]))) & _MASK   # 1 / 1.0 / '1' differ
     return cols, d
 
 
