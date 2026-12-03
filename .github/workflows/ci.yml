@@ -105,6 +105,8 @@ jobs:
           python tests/test_read_split_refusal.py
           python tests/test_read_split_refusal_inputs.py
           python tests/test_read_split_refusal_draft.py
+          python tests/test_chain_on_copy.py
+          python tests/test_read_split_refusal_redraw.py
           python tests/test_delete_account.py
           python tests/test_key_strongs_alias.py
           python tests/test_pin_retrieval_alias.py

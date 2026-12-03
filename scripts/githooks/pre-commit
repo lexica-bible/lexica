@@ -108,6 +108,8 @@ python tests/test_split_refusal.py >/dev/null
 python tests/test_read_split_refusal.py >/dev/null
 python tests/test_read_split_refusal_inputs.py >/dev/null
 python tests/test_read_split_refusal_draft.py >/dev/null
+python tests/test_chain_on_copy.py >/dev/null
+python tests/test_read_split_refusal_redraw.py >/dev/null
 python tests/test_delete_account.py >/dev/null
 python tests/test_key_strongs_alias.py >/dev/null
 python tests/test_pin_retrieval_alias.py >/dev/null
