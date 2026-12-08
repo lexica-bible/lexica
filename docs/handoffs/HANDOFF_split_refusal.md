@@ -1,5 +1,13 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-08 (later):** §9.308 accepted the STOP and the fold. Fold landed b451c933 (reviewer CLEAR).
+Item (4) list: 12 one-time writes since 11/6, each checked against code + the 12/8 run's corrections log —
+all re-applied by the chain (correction rows 1,826 = 139 prose + 1,687 words, all landed but the 2 known
+Job 22:8 skips; R2 = the build's own §9.88 rule; SLOT3 = pn_slot_rulings.tsv in 8b.3; REKEY re-derived by 8b.3
+per §9.97; KJV tag batches: no chain step writes kjv_strongs; forms: the 11/29 fill in 9a) except ABPTAG, now
+folded. Nothing new to report before the re-run. Re-run block `drafts/SPLIT_DOUBLES/block_split_redraw_1208.sh`
+(REF b451c933, reviewer CLEAR per §9.308 (6)); the §9.308 (5) removal of the 12/3 and 12/7 folders + tgz runs first.
+
 **UPDATE 2026-12-08:** §9.307 re-declared EXPECT; the re-run (folder `split_redraw_20261207`, REF 255e6ec7)
 STOPPED again at 8b.2 dry, past the split check: abp-tag row (23928,2) 1Th 1:1 words G4610 vs identity G4609.
 Cause: §9.96's 16-row ABPTAG restore was a one-time hand step on live (11/6, between 8b.1 and 8b.2) and was
