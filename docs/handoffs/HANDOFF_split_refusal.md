@@ -1,5 +1,13 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-08:** §9.307 re-declared EXPECT; the re-run (folder `split_redraw_20261207`, REF 255e6ec7)
+STOPPED again at 8b.2 dry, past the split check: abp-tag row (23928,2) 1Th 1:1 words G4610 vs identity G4609.
+Cause: §9.96's 16-row ABPTAG restore was a one-time hand step on live (11/6, between 8b.1 and 8b.2) and was
+never folded into the rebuild chain (`restore_frozen_pn.py` skips abp-tag rows by design). All 16 sit at their
+11/6 off-record values at the stop. Any fresh rebuild halts here until the fold lands. Waiting on the ruling
+chat for the fold (CC's pick: a pinned 16-row file applied in 8b.1, guarded per row). Read not run; home is
+now 8,034,668 KB, above the block's 8,000,000 bound. Pack: `abp_helps/split_redraw_x/x1207/`.
+
 **UPDATE 2026-12-07:** §9.305 ruled the redraw (build + whole chain + 8b on a copy, `scripts/chain_on_copy.py`
 + `read_split_refusal_redraw_20261203.py`, block `drafts/SPLIT_DOUBLES/block_split_redraw.sh`); §9.306 cleared it.
 The 12/7 run STOPPED (CHECK) at 8b.2 dry: `retire_hebrew_identity.py`'s EXPECT is still the 11/06 split, while
