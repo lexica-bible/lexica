@@ -1,5 +1,12 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-07:** §9.305 ruled the redraw (build + whole chain + 8b on a copy, `scripts/chain_on_copy.py`
++ `read_split_refusal_redraw_20261203.py`, block `drafts/SPLIT_DOUBLES/block_split_redraw.sh`); §9.306 cleared it.
+The 12/7 run STOPPED (CHECK) at 8b.2 dry: `retire_hebrew_identity.py`'s EXPECT is still the 11/06 split, while
+live's identity table is the §9.97 edition split (3,671 / 10,246 / 12,216 / 4,382 / 1,963) since the 11/22 swap -
+a stale figure, not lane A. Pack: `abp_helps/split_redraw_x/`. Waiting on the ruling chat (CC's pick: re-declare
+EXPECT to §9.97's split, one reader, then re-run the block under a new folder). The text below is the 12/2 state.
+
 **SUCCESSOR START (2026-12-02).** Rulings live ONLY in `DESIGN_q2_build.md` §9 (this lane: §9.299-§9.304).
 Nothing from lane B is written to live. **Your first job is to wait for the ruling chat's answer to the
 finding below** — do not draft B's write program until it rules.
