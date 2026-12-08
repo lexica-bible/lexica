@@ -108,8 +108,16 @@ for _i, _a in enumerate(sys.argv):
 # surface->lemma-only 3 = Jos 12:23, Jer 25:26, Jer 51:41; none->lemma-only 6 = Num 21:25,
 # 1Sa 20:37, 2Sa 15:6, Jer 48:15, Jer 48:20, Jer 49:3 — all six carry a Hebrew number).
 # Nets lemma-only +9, surface -3, none -6; total 32,478 unchanged. Expected rewrites 26,323.
-EXPECT = {"abp-tag": 3671, "tipnr": 10236, "lemma-only": 12191,
-          "surface": 4409, "none": 1971}
+# RE-DECLARED 2026-12-07 (DESIGN_q2_build.md §9.307 (3), split-refusal redraw STOP): the 11/06
+# split above is the PRE-swap table. The edition upgrade's 8b.3 rebuilt pn_greek_identity on
+# the built copy, ruled in §9.97 (11/7): "the identity split on built = 3,671 / 10,246 / 12,216 /
+# 4,382 / 1,963" (58 rows, pn8b3_20261107/identity_delta.tsv); that table went live at the 11/22
+# swap and this figure was never re-declared after it, so a full chain on a copy of today's live
+# HALTED here. Receipt: block_split_redraw.sh 2026-12-07, 8b.2 dry on a copy of live (no earlier
+# chain step writes pn_greek_identity.source): 'abp-tag': 3671, 'tipnr': 10246, 'lemma-only':
+# 12216, 'surface': 4382, 'none': 1963 - five for five with §9.97; total 32,478 unchanged.
+EXPECT = {"abp-tag": 3671, "tipnr": 10246, "lemma-only": 12216,
+          "surface": 4382, "none": 1963}
 for i, a in enumerate(sys.argv):
     if a == "--expect-split" and i + 1 < len(sys.argv):
         vals = [int(x) for x in sys.argv[i + 1].split(",")]

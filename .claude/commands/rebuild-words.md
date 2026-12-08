@@ -257,10 +257,12 @@ output, if any, rides the step-8 deploy).
       carries live's stale pn_hebrew_xref; --fresh-rebuild proves the identity table is a
       byte-for-byte carrier of the frozen record (0 mismatches or HALT), then drops + rebuilds
       the xref. Declared five-class split — **the code's figure is the authority**
-      (`retire_hebrew_identity.py` `EXPECT`, re-declared 2026-10-25 after the 9/6 Greek-header
-      landing; receipt in the code comment): abp-tag 3,671 · tipnr 10,236 · lemma-only 12,182 ·
-      surface 4,412 · none 1,977 (32,478). (Superseded: 2026-08-05 3,671 / 10,236 / 12,166 /
-      3,951 / 2,454; 2026-08-01 3,518 / 10,216 / 12,066 / 4,326 / 2,353.) **Any later rebuild of
+      (`retire_hebrew_identity.py` `EXPECT`, re-declared 2026-12-07 to the edition split ruled
+      in DESIGN §9.97, live since the 11/22 swap; receipt in the code comment): abp-tag 3,671 ·
+      tipnr 10,246 · lemma-only 12,216 · surface 4,382 · none 1,963 (32,478). (Superseded:
+      2026-11-06 3,671 / 10,236 / 12,191 / 4,409 / 1,971; 2026-10-25 3,671 / 10,236 / 12,182 /
+      4,412 / 1,977 as printed here then; 2026-08-05 3,671 / 10,236 / 12,166 / 3,951 / 2,454;
+      2026-08-01 3,518 / 10,216 / 12,066 / 4,326 / 2,353.) **Any later rebuild of
       pn_greek_identity on live changes this split — re-declare it in the same change.** Any
       other split, or a sixth class, HALTS by design — stop and re-declare, never
       --expect-split past it.
