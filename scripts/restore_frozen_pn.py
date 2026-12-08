@@ -16,6 +16,9 @@ What it does, per identity row EXCEPT class 'abp-tag' (those slots carry
 their Greek number straight from the build and are never touched):
   expected = hebrew_base, or '*' where the frozen record says the slot never
   had one; any words slot not at its expected value is set to it.
+  (Exception, DESIGN §9.308: the 16 abp-tag rows of the §9.96 hand restore,
+  pinned in ABPTAG_FILE, are put back to the record's Greek number in their
+  own guarded branch — see abptag_plan().)
 
 Declared expectation: 6 slots (the 2Sa 18 Cushi class, H3570 -> H3569).
 RE-DECLARED at the 8/1 ride from this script's own full-population dry-run
@@ -69,6 +72,20 @@ EXPECT = 178
 # the declared figure for synthetic dbs via env, never via a runtime flag.
 if os.environ.get("RESTORE_EXPECT_FIXTURE"):
     EXPECT = int(os.environ["RESTORE_EXPECT_FIXTURE"])
+# FOLDED 2026-12-08 (DESIGN §9.308 (3)): the §9.96 ABPTAG-RESTORE (a one-time block on the
+# edition's built copy, 11/6, between 8b.1 and 8b.2) put 16 abp-tag rows' strongs_base back to
+# the frozen record's greek_strongs. It was never folded into the chain, so a fresh build stands
+# at the 11/6 built values and 8b.2 halts on (23928,2) (the 12/8 redraw re-run). Its own branch
+# here: the 16 rows are pinned in ABPTAG_FILE (from the 11/6 block's ROWS); each is guarded on
+# its exact english, strongs and before value; already at the record = no-op; anything else
+# HALTS before any write. Drift on any OTHER abp-tag row is not touched: 8b.2 still halts on it.
+ABPTAG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "fixtures",
+                           "edition_upgrade", "abptag_restore_20261106.tsv")
+ABPTAG_SHA = "e0c7f15d2ff3b14206eaab925a2eb9a84a8eb095b0655fba2c49a22de405c306"
+ABPTAG_ROWS = 16
+# TEST FIXTURES ONLY (same pattern as RESTORE_EXPECT_FIXTURE): a synthetic file for synthetic dbs.
+if os.environ.get("RESTORE_ABPTAG_FIXTURE"):
+    ABPTAG_FILE, ABPTAG_SHA, ABPTAG_ROWS = os.environ["RESTORE_ABPTAG_FIXTURE"], None, None
 if "--expect" in sys.argv:
     print("HALT: --expect was removed (reviewer ruling 2026-08-05) — a count "
           "mismatch is attributed by member (cross_restore_vs_plan.py) and the "
@@ -79,6 +96,43 @@ if "--expect" in sys.argv:
 def fail(msg):
     print(f"\nHALT: {msg}")
     sys.exit(1)
+
+
+def abptag_plan(conn):
+    """§9.308 (3): the 16 pinned abp-tag rows -> (fixes, already-at-record). HALTS on anything else."""
+    import csv
+    import hashlib
+    with open(ABPTAG_FILE, "rb") as f:
+        raw = f.read()
+    if ABPTAG_SHA is not None and hashlib.sha256(raw).hexdigest() != ABPTAG_SHA:
+        fail(f"{ABPTAG_FILE} is not the pinned file (sha256 {hashlib.sha256(raw).hexdigest()}).")
+    pinned = list(csv.DictReader(raw.decode("utf-8").splitlines(), delimiter="\t"))
+    if ABPTAG_ROWS is not None and len(pinned) != ABPTAG_ROWS:
+        fail(f"{ABPTAG_FILE} holds {len(pinned)} rows, not {ABPTAG_ROWS}.")
+    fixes, done = [], []
+    for p in pinned:
+        vid, pos, ref = int(p["verse_id"]), int(p["position"]), p["ref"]
+        g = conn.execute("SELECT source, greek_strongs FROM pn_greek_identity "
+                         "WHERE verse_id=? AND position=?", (vid, pos)).fetchall()
+        if len(g) != 1 or g[0]["source"] != "abp-tag" or g[0]["greek_strongs"] != p["record"]:
+            fail(f"ABPTAG {ref} ({vid},{pos}): the identity row is "
+                 f"{[tuple(x) for x in g]!r}, not one abp-tag row with {p['record']!r}.")
+        w = conn.execute("SELECT rowid AS wrow, english, strongs, strongs_base FROM words "
+                         "WHERE verse_id=? AND position=?", (vid, pos)).fetchall()
+        if len(w) != 1:
+            fail(f"ABPTAG {ref} ({vid},{pos}): {len(w)} words rows, not 1.")
+        w = w[0]
+        if (w["english"], w["strongs"]) != (p["english"], p["strongs"]):
+            fail(f"ABPTAG {ref} ({vid},{pos}): words carries english {w['english']!r} / strongs "
+                 f"{w['strongs']!r}, pinned {p['english']!r} / {p['strongs']!r}.")
+        if w["strongs_base"] == p["record"]:
+            done.append((vid, pos, ref, p["record"]))
+        elif w["strongs_base"] == p["before"]:
+            fixes.append((p["record"], w["wrow"], vid, pos, ref, p["before"]))
+        else:
+            fail(f"ABPTAG {ref} ({vid},{pos}): strongs_base {w['strongs_base']!r} is neither the "
+                 f"pinned before {p['before']!r} nor the record {p['record']!r}.")
+    return pinned, fixes, done
 
 
 def main():
@@ -120,6 +174,12 @@ def main():
              "(scripts/cross_restore_vs_plan.py) and re-declare in code — "
              "there is no runtime override.")
 
+    pinned, tag_fixes, tag_done = abptag_plan(conn)
+    print(f"\nABPTAG (§9.96 fold, §9.308): {len(pinned)} pinned abp-tag rows; "
+          f"{len(tag_fixes)} to restore, {len(tag_done)} already at the record:")
+    for rec, _, vid, pos, ref, before in tag_fixes:
+        print(f"  ({vid},{pos}) {ref}: {before!r} -> {rec!r}")
+
     if not APPLY:
         print("\n[DRY RUN] No changes written. Re-run with --apply.")
         conn.close()
@@ -127,7 +187,17 @@ def main():
 
     conn.executemany("UPDATE words SET strongs_base=? WHERE rowid=?",
                      [(exp, wrow) for exp, wrow, *_ in fixes])
+    conn.executemany("UPDATE words SET strongs_base=? WHERE rowid=?",
+                     [(rec, wrow) for rec, wrow, *_ in tag_fixes])
     conn.commit()
+    tag_off = sum(conn.execute("SELECT count(*) FROM words WHERE verse_id=? AND position=? "
+                               "AND strongs_base IS NOT ?",
+                               (int(p["verse_id"]), int(p["position"]), p["record"])).fetchone()[0]
+                  for p in pinned)
+    print(f"\nABPTAG: restored {len(tag_fixes)}; pinned rows still off the record: {tag_off} (must be 0)")
+    if tag_off:
+        conn.close()
+        fail("ABPTAG rows still disagree with the record after restore — do NOT continue the chain.")
 
     remaining = conn.execute("""
         SELECT count(*) FROM pn_greek_identity g

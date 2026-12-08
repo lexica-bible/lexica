@@ -39,6 +39,7 @@ FIXTURE = [
     (1, 8, None,    "none",       None,   "*"),
 ]
 SPLIT = "1,1,2,2,2"   # abp-tag, tipnr, lemma-only, surface, none
+NO_ABPTAG = None      # set in main(): a header-only ABPTAG file
 
 
 def make_db(path, rows=FIXTURE, with_xref=False, xref_break=False):
@@ -69,6 +70,10 @@ def run(script, db, *flags, expect=None):
     # restore_frozen_pn's declared figure is set via the fixture ENV hook —
     # the --expect runtime flag was removed (reviewer ruling 2026-08-05).
     env = dict(os.environ)
+    if script == RESTORE and NO_ABPTAG:
+        # the §9.308 ABPTAG branch is tested in test_restore_abptag.py; here an empty
+        # pinned file keeps these synthetic dbs (no english/strongs columns) on the old path
+        env.setdefault("RESTORE_ABPTAG_FIXTURE", NO_ABPTAG)
     if expect is not None:
         env["RESTORE_EXPECT_FIXTURE"] = str(expect)
     return subprocess.run(
@@ -192,7 +197,12 @@ def t6_rebaseline_mode(tmp):
 
 
 def main():
+    global NO_ABPTAG
     with tempfile.TemporaryDirectory() as tmp:
+        NO_ABPTAG = os.path.join(tmp, "abptag_empty.tsv")
+        with open(NO_ABPTAG, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\t".join(("verse_id", "position", "ref", "english", "strongs",
+                               "before", "record")) + "\n")
         t1_five_class_handling(tmp)
         t2_sixth_class_halts(tmp)
         t3_fresh_rebuild_broken_oracle_halts(tmp)

@@ -253,6 +253,11 @@ output, if any, rides the step-8 deploy).
       for member by the independent name-keyed fix (`apply_cushi_namekeyed.py` dry run lists the
       same 8; Jer 36 / Zep 1 refused by design). Any other count is attributed member by member
       and re-declared in code — `--expect` was removed.
+      **ABPTAG branch (DESIGN §9.308, 2026-12-08):** the same step also puts the 16 abp-tag rows of
+      the §9.96 hand restore back to the record (pinned file
+      `tests/fixtures/edition_upgrade/abptag_restore_20261106.tsv`, sha in the code). On a fresh build
+      it restores 16; on live, 0 (all already at the record). Each row is guarded on its english,
+      strongs and before value; anything else HALTS. Without it 8b.2 halts on 1Th 1:1 (23928,2).
    2. `scripts/retire_hebrew_identity.py <db> --fresh-rebuild` (dry-run then --apply). The copy
       carries live's stale pn_hebrew_xref; --fresh-rebuild proves the identity table is a
       byte-for-byte carrier of the frozen record (0 mismatches or HALT), then drops + rebuilds
