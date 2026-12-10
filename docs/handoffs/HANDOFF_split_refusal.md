@@ -1,5 +1,12 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-10:** the 12/8 re-run (REF b451c933, run 12/10 03:55Z) ran DONE end to end; read PASS.
+Words 626,309 at the end; 379 keys differ from live = B's 360 rows (equal to the re-proof's 360, D3 PASS)
++ 19 cells outside the 177, all 19 inside §9.97's 58 identity changes (live's words were set by 8b.2 on 11/6
+before 8b.3 re-derived the identity on 11/7; 8b.2 never re-ran) - their own item. ABPTAG 16 equal to live.
+1Co 3:8 @10/11 ends equal to live. Report sent to the ruling chat; waiting on the visible after-state ruling.
+Pack: `abp_helps/split_redraw_x/x1208/`.
+
 **UPDATE 2026-12-08 (later):** §9.308 accepted the STOP and the fold. Fold landed b451c933 (reviewer CLEAR).
 Item (4) list: 12 one-time writes since 11/6, each checked against code + the 12/8 run's corrections log —
 all re-applied by the chain (correction rows 1,826 = 139 prose + 1,687 words, all landed but the 2 known
