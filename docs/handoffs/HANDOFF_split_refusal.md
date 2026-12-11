@@ -1,5 +1,27 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-10 (later): B's write program + copy-proof block DRAFTED; sent to the ruling chat. Nothing run.**
+- Program `scripts/apply_split_refusal_20261210.py` (b94cf5fe): check / apply / after / undo on the 198's shape,
+  plus read-only proof modes digest / kjv / chaincompare / forms. Writes the rows file (now committed at
+  `drafts/SPLIT_DOUBLES/rows_split_refusal_redraw.tsv`, same sha 9f0ac741…): 360 words rows (2,420 cells), 327
+  form slots, ids 324/325 -> superseded + 2 new EU-Job22:8 rows at @2 = 691 changes. Active stays 1,826; the
+  member list changes (new pin `abp_corrections_active_live_20261210.txt`, sha 24e7aaab…, moves AFTER `after`).
+  Test `tests/test_split_refusal_write.py` (14) in ci.yml + pre-commit.
+- Copy-proof block `drafts/SPLIT_DOUBLES/block_sr_proof.sh` (REF b94cf5fe): live read-only (kjv read + the
+  backup copy); on the copy: check/apply/after, undo -> back byte for byte, apply again = same; the WHOLE chain
+  re-run on the written copy (chain_on_copy.py) vs the written copy (inside 177: 0 cells; outside exactly the
+  redraw's 19, `outside_split_redraw_20261208.tsv`); step 9 + 9a dry run + the 327-line forms read; label counts
+  gated after every step. Two copies: 08:30-14:30 UTC STOP, home bound 8,000,000 KB (as 9.306 (b)).
+- CC's prediction: chain step problems 0 (the Job 22:8 skip gone); build-equal PASS; builder base 391,147; the
+  dry run leaves 1 fill slot unplaced (Mat 25:26 old @15 έσπειρα G4687 insert, key-1 English "I" no longer on
+  that number) -> forms 326 rebuilt + 1 not -> the re-freeze block is owed next (the 198's path).
+- In-session reviewer (one reader, one round): program "no bug"; block CLEAR (live read-only: the kjv read,
+  the read-only backup source, stat). Its notes: the 9.306 (b) bound/window need no separate ruling (name the
+  source); `_val` on an integer column holding '' would raise a plain error, not a Stop - unreachable, the rows
+  file is pinned.
+- Next after the ruling: JP runs the block; pack `~/edition_upgrade_runs/sr_proof_20261210.tgz`; then the
+  re-freeze block, then the live block, pins, 1a check. HOLD stays (9.309 (8)).
+
 **SUCCESSOR START (2026-12-10, after §9.309).** Rulings only in `DESIGN_q2_build.md` §9 (this lane §9.299-§9.309).
 Nothing from B is on live. THE HOLD stays past B's pin commit (§9.309 (8)) until the 19 outside cells are settled.
 **Your job: draft B's write program (the 198's path, see "The 198's path" below) + the copy-proof block, get
