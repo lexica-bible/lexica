@@ -1,5 +1,31 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**SUCCESSOR START (2026-12-10, after §9.309).** Rulings only in `DESIGN_q2_build.md` §9 (this lane §9.299-§9.309).
+Nothing from B is on live. THE HOLD stays past B's pin commit (§9.309 (8)) until the 19 outside cells are settled.
+**Your job: draft B's write program (the 198's path, see "The 198's path" below) + the copy-proof block, get
+the reviewer's verdict, and send all three to the ruling chat with §9.309 (6)'s answer. No live write is cleared.**
+- The rows file to write from: `rows_split_refusal_redraw.tsv` (2,751 lines, sha 9f0ac741…8d1d5e), on PA in
+  `~/edition_upgrade_runs/split_redraw_20261208/redraw/` and locally `abp_helps/split_redraw_x/x1208/…/redraw/`.
+  Header table/verse/position/column/before/after/type/how: words 2,420 cells (360 rows), abp_surface 327
+  form lines (replaced 167 / leaves 80 / lands 80), abp_corrections 4 lines (ids 324/325 superseded + 2 new EU rows).
+- Conditions still owed: (10) after-figures; (12) build-equal on the copy, every column, + 9/9a on a copy carrying
+  B's write rebuild exactly the moved forms; (13) SPLIT-DOUBLE 1,024 / -2 396 / active 1,826 gated every step;
+  §9.309 (5) the two notes (Mat 8:2 rows 11-12 note 95689a29, Rom 9:20 rows 17-18 note f9b814cc): print each
+  note's span text before and after; a change = STOP.
+- **§9.309 (6) answer, verified 12/10 (send it with the program):** words has 16 columns: `id` (integer row id,
+  renumbered by any rebuild; nothing stores it — only in-query self-joins, views_lexicon.py:339, ai.py:390) + 15
+  the trail/read compare (`cols_words` in the trail meta): verse_id, position, english, english_head, strongs,
+  strongs_base, greek_pos, bracket_id, italic, italic_words, smcap_words, is_pn, morph, lemma, english_head_norm.
+  The read digests ALL 15 per row (`read_split_refusal_redraw_20261203.py:157,176-200`), so every column is
+  "compared by the redraw read"; the rows file carries the 9 that differ in the 177 (english 360, strongs 359,
+  strongs_base 359, lemma 335, morph 329, english_head 312, english_head_norm 312, italic_words 34, italic 20);
+  greek_pos, bracket_id, smcap_words, is_pn are equal to live on all 360 rows. **kjv_strongs is NOT a words
+  column:** it is its own table (word_id, strongs_id) keyed to `kjv_words.word_id` (views_kjv.py:104,181;
+  apply_kjv_shift_20261123.py:112-114), the KJV's own word list. The build's `DELETE FROM words`
+  (build_words_from_abp.py:2930) and B's row moves never touch it. Still to show, per (6): its row count (and a
+  digest) on live and on the copy, before and after — put that in the copy-proof block.
+- CC's miscount (§9.309 (1)): the Hebrew-to-'*' cells among the 19 are 8, not 7.
+
 **UPDATE 2026-12-10:** the 12/8 re-run (REF b451c933, run 12/10 03:55Z) ran DONE end to end; read PASS.
 Words 626,309 at the end; 379 keys differ from live = B's 360 rows (equal to the re-proof's 360, D3 PASS)
 + 19 cells outside the 177, all 19 inside §9.97's 58 identity changes (live's words were set by 8b.2 on 11/6
