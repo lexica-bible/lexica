@@ -102,6 +102,7 @@ python tests/test_split_doubles.py >/dev/null
 python tests/test_split_doubles_proof.py >/dev/null
 python tests/test_read_split_not_detected.py >/dev/null
 python tests/test_split_not_detected.py >/dev/null
+python tests/test_split_refusal_write.py >/dev/null
 python tests/test_read_stray_pronoun.py >/dev/null
 python tests/test_read_pool_cuts.py >/dev/null
 python tests/test_read_split_moves.py >/dev/null

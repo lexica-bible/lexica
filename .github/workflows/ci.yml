@@ -99,6 +99,7 @@ jobs:
           python tests/test_split_doubles_proof.py
           python tests/test_read_split_not_detected.py
           python tests/test_split_not_detected.py
+          python tests/test_split_refusal_write.py
           python tests/test_read_stray_pronoun.py
           python tests/test_read_pool_cuts.py
           python tests/test_read_split_moves.py

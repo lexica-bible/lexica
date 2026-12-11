@@ -14,7 +14,8 @@ calls on a WHOLE-FILE COPY of live. Neither ever writes the database it reads.
         Verse ids and each differing slot's word come from --verses (the copy). Writes every slot that is not
         the same to --out (TSV). All three databases are opened read-only; --out must not exist.
         --plan 20261128 counts inside the not-detected words' plan instead (apply_split_doubles_20261128.py,
-        DESIGN 9.292-9.293); left out, the 506's plan, as before.
+        DESIGN 9.292-9.293); --plan 20261210 the split refusal's 177 verses (apply_split_refusal_20261210.py,
+        DESIGN 9.309); left out, the 506's plan, as before.
 
   restore --sha <sha256> --counts rows,inserts,updates,removes --base N -- <restore_surface_fill.py arguments>
         (DESIGN 9.284) Run restore_surface_fill.py's own main() on a NEW frozen file before its pins move: its
@@ -93,7 +94,8 @@ def save(src, out):
         raise Stop("the saved table does not read back the same")
 
 
-PLANS = {"20261126": "apply_split_doubles_20261126", "20261128": "apply_split_doubles_20261128"}
+PLANS = {"20261126": "apply_split_doubles_20261126", "20261128": "apply_split_doubles_20261128",
+         "20261210": "apply_split_refusal_20261210"}     # the split refusal, lane B (DESIGN 9.309): its 177 verses
 
 
 def compare(new, old, verses, out, plan_name="20261126"):
