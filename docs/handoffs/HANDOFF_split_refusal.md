@@ -1,5 +1,10 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-12: the copy proof is CLEARED (§9.310); block_sr_proof.sh handed to JP, not yet run.** A STOP or
+CHECK, inside not 0, outside not the 19, or any unplaced slot but Mat 25:26 old @15 goes to the ruling chat before
+anything else runs. Read by eye: kjv_strongs on the chain's rebuilt copy (printed, not gated). On a STOP the copies
+stay on PA (~900,000 KB) and no pack is made. Then: the output with CC's read, then the re-freeze block.
+
 **UPDATE 2026-12-10 (later): B's write program + copy-proof block DRAFTED; sent to the ruling chat. Nothing run.**
 - Program `scripts/apply_split_refusal_20261210.py` (b94cf5fe): check / apply / after / undo on the 198's shape,
   plus read-only proof modes digest / kjv / chaincompare / forms. Writes the rows file (now committed at
