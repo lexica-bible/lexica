@@ -1,6 +1,16 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
-**UPDATE 2026-12-13 (latest): §9.312 CLEARED the corrected `block_sr_tidy.sh` (1597ed8e), now and once more after the
+**UPDATE 2026-12-13 (17:15Z): the tidy block ran DONE (16:52Z); the proof started 16:56:59Z and was CUT OFF at about
+16:58Z, no RESULT line.** It passed every early check, the kjv read on live (351,193 rows, sha256 dc94bba8…), the copy
+(all figures as expected, home 7,933,752 KB before) and the first label gate, then stopped inside the first digest of
+the copy (`before.dig` empty, nothing in the folder changed since). Nothing was written to the copy or to live, and
+the chain never ran (so the two lists are still the repo's). Likely cause: PA restarted the console (one came back
+with a fresh prompt at 17:03; a PA console only sees its own processes). The copy (441,468 KB) is still on PA and must
+go before a re-run (home bound). Drafted `drafts/SPLIT_DOUBLES/block_sr_restart.sh`: removes that one copy, keeps the
+logs as `sr_proof_20261210_cut1`, starts the cleared proof from its file (sha checked) in the background, so a long
+paste or a bad display no longer matters. Tested against made-up folders; sent to the ruling chat, NOT cleared.
+
+**UPDATE 2026-12-13 (03:40Z): §9.312 CLEARED the corrected `block_sr_tidy.sh` (1597ed8e), now and once more after the
 proof.** Order for JP: tidy -> DONE -> block_sr_proof.sh unchanged -> output + pack to CC. Neither has run yet.
 
 **UPDATE 2026-12-13 (03:29Z): the tidy block ran and STOPPED, nothing changed: hot 113 lines, numonly 996.** Cause
