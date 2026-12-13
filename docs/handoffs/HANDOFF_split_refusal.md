@@ -1,5 +1,12 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-13 (03:29Z): the tidy block ran and STOPPED, nothing changed: hot 113 lines, numonly 996.** Cause
+confirmed on PA: exactly those two tracked files differ. CC's 68 was the wrong log line: "HOT rows 68" counts
+name+verse pairs after hand rulings (`build_entity_binding.py:429`); the file gets one line per word (`:208,441`) =
+the sum of the two "multi same-name (HOT hand-check)" lines, 111 + 2 = 113. Block corrected 68 -> 113 (one line of
+words, one check), re-tested in a throwaway clone; back to the ruling chat, the corrected block is NOT cleared yet.
+**For the run after the proof, take the hot figure from those two lines, not from "HOT rows".**
+
 **UPDATE 2026-12-13 (later): §9.311 CLEARED `block_sr_tidy.sh`, now and once more after the proof.** Order for JP: tidy ->
 DONE -> block_sr_proof.sh unchanged -> output + pack to CC. After the proof read its 8b.3 binding log: if the HOT /
 number-only counts are not 68 / 996, change only those two figures (and the words naming the 12/8 chain) in the tidy
