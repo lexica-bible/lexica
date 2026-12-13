@@ -1,5 +1,11 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-13 (later): §9.311 CLEARED `block_sr_tidy.sh`, now and once more after the proof.** Order for JP: tidy ->
+DONE -> block_sr_proof.sh unchanged -> output + pack to CC. After the proof read its 8b.3 binding log: if the HOT /
+number-only counts are not 68 / 996, change only those two figures (and the words naming the 12/8 chain) in the tidy
+block, then JP runs it before the re-freeze block. Report the kjv_strongs line on the rebuilt copy. On a STOP partway
+the copies stay until the ruling chat has read it.
+
 **UPDATE 2026-12-13: the copy proof STOPPED at its early checks (02:57Z, "uncommitted changes on PA; nothing done";
 no copy, no `started` mark, so the same block can be pasted again).** Likely cause, PA's own list not yet seen: the
 12/8 redraw's chain. `build_entity_binding.py:437-443` (8b.3) rewrites two TRACKED files, `scripts/pn_binding_hot.txt`
