@@ -1,5 +1,8 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-13 (latest): §9.312 CLEARED the corrected `block_sr_tidy.sh` (1597ed8e), now and once more after the
+proof.** Order for JP: tidy -> DONE -> block_sr_proof.sh unchanged -> output + pack to CC. Neither has run yet.
+
 **UPDATE 2026-12-13 (03:29Z): the tidy block ran and STOPPED, nothing changed: hot 113 lines, numonly 996.** Cause
 confirmed on PA: exactly those two tracked files differ. CC's 68 was the wrong log line: "HOT rows 68" counts
 name+verse pairs after hand rulings (`build_entity_binding.py:429`); the file gets one line per word (`:208,441`) =
