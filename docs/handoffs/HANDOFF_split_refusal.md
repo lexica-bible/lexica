@@ -1,5 +1,14 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-13: the copy proof STOPPED at its early checks (02:57Z, "uncommitted changes on PA; nothing done";
+no copy, no `started` mark, so the same block can be pasted again).** Likely cause, PA's own list not yet seen: the
+12/8 redraw's chain. `build_entity_binding.py:437-443` (8b.3) rewrites two TRACKED files, `scripts/pn_binding_hot.txt`
++ `pn_binding_numonly.txt`, on every run; its 12/8 log says 68 / 996, the repo has 110 / 1,200, and no block put them
+back (the trap is written down in HANDOFF_rebuild_trap_fix.md:127; CC missed it). No build or proof step reads them.
+Put-back block `drafts/SPLIT_DOUBLES/block_sr_tidy.sh` (a write to PA's checkout, no database; STOPs unless exactly
+those two files differ with those counts; saves them first), tested in a throwaway clone: sent to the ruling chat,
+NOT cleared. **The proof's own chain will rewrite both again: run the put-back after it too, before the re-freeze.**
+
 **UPDATE 2026-12-12: the copy proof is CLEARED (§9.310); block_sr_proof.sh handed to JP, not yet run.** A STOP or
 CHECK, inside not 0, outside not the 19, or any unplaced slot but Mat 25:26 old @15 goes to the ruling chat before
 anything else runs. Read by eye: kjv_strongs on the chain's rebuilt copy (printed, not gated). On a STOP the copies
