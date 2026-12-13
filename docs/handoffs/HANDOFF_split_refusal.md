@@ -10,7 +10,7 @@ go before a re-run (home bound). Drafted `drafts/SPLIT_DOUBLES/block_sr_restart.
 logs as `sr_proof_20261210_cut1`, starts the cleared proof from its file (sha checked) in the background, so a long
 paste or a bad display no longer matters. Tested against made-up folders; sent to the ruling chat, NOT cleared.
 
-**UPDATE 2026-12-13 (03:40Z): §9.312 CLEARED the corrected `block_sr_tidy.sh` (1597ed8e), now and once more after the
+**UPDATE 2026-12-13 (before the 16:52Z run): §9.312 CLEARED the corrected `block_sr_tidy.sh` (1597ed8e), now and once more after the
 proof.** Order for JP: tidy -> DONE -> block_sr_proof.sh unchanged -> output + pack to CC. Neither has run yet.
 
 **UPDATE 2026-12-13 (03:29Z): the tidy block ran and STOPPED, nothing changed: hot 113 lines, numonly 996.** Cause
