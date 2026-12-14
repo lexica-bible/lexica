@@ -1,5 +1,11 @@
 # HANDOFF — the split refusal (the Mat 25:21 find): lane A landed, lane B STOPPED on a finding
 
+**UPDATE 2026-12-14 (04:30Z): §9.313 CLEARED `block_sr_restart.sh` (d1733f3d); NOT YET RUN.** The site was reported down
+the same evening: it was JP's browser that had hung, the site answered every check from outside at 04:30Z (PA's logs not
+read, nothing restarted). Order for JP: restart block -> the proof runs about 50 minutes in the background -> `exit=` in
+`~/edition_upgrade_runs/sr_proof_run2.out` -> pack + result line to CC -> the tidy block again (figures from the proof's
+own 8b.3 log, §9.312 (3)).
+
 **UPDATE 2026-12-13 (17:15Z): the tidy block ran DONE (16:52Z); the proof started 16:56:59Z and was CUT OFF at about
 16:58Z, no RESULT line.** It passed every early check, the kjv read on live (351,193 rows, sha256 dc94bba8…), the copy
 (all figures as expected, home 7,933,752 KB before) and the first label gate, then stopped inside the first digest of
